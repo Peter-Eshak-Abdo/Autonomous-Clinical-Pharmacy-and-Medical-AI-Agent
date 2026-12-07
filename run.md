@@ -11,7 +11,7 @@ cd frontend
 npm install
 npm run build
 cd ..
-uvicorn backend.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
 أو بأمر واحد:
@@ -25,5 +25,5 @@ powershell -ExecutionPolicy Bypass -File .\medguard-clinical-agent\start.ps1
 ```powershell
 cd medguard-clinical-agent
 .\.venv\Scripts\Activate.ps1
-uvicorn backend.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
