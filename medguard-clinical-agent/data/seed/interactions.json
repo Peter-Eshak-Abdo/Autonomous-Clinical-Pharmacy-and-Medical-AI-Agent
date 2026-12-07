@@ -1,0 +1,1489 @@
+{
+ "_comment": "Clinically significant drug-drug interaction rules (drug or class level) with mechanism, effect, management and primary reference; renal dosing rules; allergy cross-reactivity rules.",
+ "interactions": [
+  {
+   "agent_a": "warfarin",
+   "agent_b": "nsaid",
+   "severity": "major",
+   "mechanism": "NSAIDs inhibit platelet COX-1 thromboxane synthesis and injure gastric mucosa; some (e.g., diclofenac) also displace warfarin from albumin.",
+   "clinical_effect": "Markedly increased risk of bleeding, especially upper GI haemorrhage, without necessarily raising the INR.",
+   "management": "Avoid. Prefer acetaminophen (≤2 g/day with INR monitoring). If an NSAID is unavoidable use the lowest dose for the shortest time, add a PPI, and monitor INR and signs of bleeding.",
+   "evidence": "Warfarin (Coumadin) USPI §7 Drug Interactions; ACCP/CHEST antithrombotic guidelines"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "amiodarone",
+   "severity": "major",
+   "mechanism": "Amiodarone and desethylamiodarone inhibit CYP2C9, CYP1A2 and CYP3A4, reducing clearance of S- and R-warfarin; effect develops over 1–3 weeks and persists for months after stopping (long half-life).",
+   "clinical_effect": "INR typically rises 30–100%; serious bleeding risk.",
+   "management": "Empirically reduce the warfarin dose by 30–50% when starting amiodarone; check INR weekly for at least 6–8 weeks, then adjust.",
+   "evidence": "Warfarin USPI §7; Cordarone USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "antiplatelet",
+   "severity": "major",
+   "mechanism": "Additive impairment of haemostasis (antiplatelet + anticoagulant).",
+   "clinical_effect": "Increased major and GI bleeding.",
+   "management": "Combine only with a clear indication (e.g., recent coronary stent), for the shortest duration, with PPI gastroprotection and close INR monitoring.",
+   "evidence": "2020 ACC Expert Consensus on antithrombotic therapy in AF/PCI"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "fluoroquinolone",
+   "severity": "major",
+   "mechanism": "Inhibition of CYP1A2/CYP3A4 (R-warfarin) and reduction of vitamin K–producing gut flora.",
+   "clinical_effect": "INR elevation and bleeding, reported within days.",
+   "management": "Prefer a non-interacting antibiotic; otherwise monitor INR within 3–5 days of starting and after stopping.",
+   "evidence": "Ciprofloxacin USPI §7; Levofloxacin USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "sulfamethoxazole-trimethoprim",
+   "severity": "major",
+   "mechanism": "Sulfamethoxazole is a potent CYP2C9 inhibitor (S-warfarin) and displaces warfarin from protein binding.",
+   "clinical_effect": "Large INR increases and haemorrhage; one of the highest-risk antibiotic interactions.",
+   "management": "Avoid; choose an alternative antibiotic. If required, pre-emptively reduce warfarin dose (10–20%) and check INR within 3–5 days.",
+   "evidence": "Warfarin USPI §7; Bactrim USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "macrolide",
+   "severity": "moderate",
+   "mechanism": "Clarithromycin/erythromycin inhibit CYP3A4 (R-warfarin metabolism); infection itself also potentiates warfarin.",
+   "clinical_effect": "INR increase and bleeding.",
+   "management": "Monitor INR within 3–5 days; azithromycin interacts less but INR still rises in some patients.",
+   "evidence": "Warfarin USPI §7; Clarithromycin USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "fluconazole",
+   "severity": "major",
+   "mechanism": "Fluconazole inhibits CYP2C9 (and CYP3A4), reducing S-warfarin clearance.",
+   "clinical_effect": "INR can double; bleeding.",
+   "management": "Reduce warfarin dose (often 25–50%) and monitor INR closely, or use topical antifungal therapy.",
+   "evidence": "Warfarin USPI §7; Diflucan USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "metronidazole",
+   "severity": "major",
+   "mechanism": "Metronidazole inhibits CYP2C9-mediated metabolism of S-warfarin.",
+   "clinical_effect": "Substantial INR increase and bleeding.",
+   "management": "Avoid if possible; otherwise reduce warfarin dose ~25–35% and monitor INR every 3–5 days.",
+   "evidence": "Warfarin USPI §7; Flagyl USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "ssri",
+   "severity": "moderate",
+   "mechanism": "SSRIs deplete platelet serotonin (impaired aggregation); fluoxetine/fluvoxamine also inhibit CYP2C9.",
+   "clinical_effect": "Increased bleeding risk, particularly GI bleeding.",
+   "management": "Monitor for bleeding and INR when starting/stopping; consider PPI in high GI-risk patients.",
+   "evidence": "Warfarin USPI §7; SSRI class labeling (abnormal bleeding)"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "cyp3a4_inducer",
+   "severity": "major",
+   "mechanism": "Induction of CYP2C9, CYP3A4 and CYP1A2 accelerates warfarin metabolism.",
+   "clinical_effect": "Subtherapeutic INR and thromboembolism; INR rises when the inducer is stopped.",
+   "management": "Avoid if possible; otherwise increase warfarin dose guided by frequent INR, and reduce again after the inducer is discontinued (offset over 2–4 weeks).",
+   "evidence": "Warfarin USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "levothyroxine",
+   "severity": "moderate",
+   "mechanism": "Correction of hypothyroidism increases catabolism of vitamin K–dependent clotting factors.",
+   "clinical_effect": "Increased anticoagulant response (INR rise) when thyroid dose is started or increased.",
+   "management": "Monitor INR when levothyroxine is started or the dose changes.",
+   "evidence": "Levothyroxine USPI §7"
+  },
+  {
+   "agent_a": "warfarin",
+   "agent_b": "acetaminophen",
+   "severity": "moderate",
+   "mechanism": "Regular acetaminophen (>2 g/day for several days) — NAPQI may inhibit vitamin K cycle enzymes.",
+   "clinical_effect": "Dose-dependent INR elevation.",
+   "management": "Occasional use is acceptable; with regular use >2 g/day monitor INR.",
+   "evidence": "Warfarin USPI §7; Hylek et al., JAMA 1998"
+  },
+  {
+   "agent_a": "doac",
+   "agent_b": "nsaid",
+   "severity": "major",
+   "mechanism": "Additive bleeding risk via platelet inhibition and GI mucosal injury.",
+   "clinical_effect": "Increased major and GI bleeding.",
+   "management": "Avoid chronic NSAID use; use acetaminophen; if needed, shortest course plus PPI.",
+   "evidence": "Eliquis/Xarelto/Pradaxa USPI §7"
+  },
+  {
+   "agent_a": "doac",
+   "agent_b": "antiplatelet",
+   "severity": "major",
+   "mechanism": "Additive impairment of haemostasis.",
+   "clinical_effect": "Increased bleeding.",
+   "management": "Use only when clearly indicated (e.g., post-PCI), for the shortest duration; avoid aspirin for primary prevention.",
+   "evidence": "Eliquis USPI §7; 2020 ACC Expert Consensus"
+  },
+  {
+   "agent_a": "doac",
+   "agent_b": "ssri",
+   "severity": "moderate",
+   "mechanism": "Platelet serotonin depletion by SSRIs adds to anticoagulant effect.",
+   "clinical_effect": "Increased bleeding risk.",
+   "management": "Monitor for bleeding; consider gastroprotection.",
+   "evidence": "Eliquis USPI §7"
+  },
+  {
+   "agent_a": "apixaban",
+   "agent_b": "strong_cyp3a4_inhibitor",
+   "severity": "major",
+   "mechanism": "Combined strong CYP3A4 and P-gp inhibition (e.g., ketoconazole, itraconazole, ritonavir, clarithromycin) increases apixaban exposure ~2-fold.",
+   "clinical_effect": "Increased bleeding.",
+   "management": "If on apixaban 5 or 10 mg BID, reduce dose by 50%; if already 2.5 mg BID, avoid the combination.",
+   "evidence": "Eliquis USPI §2.5, §7"
+  },
+  {
+   "agent_a": "rivaroxaban",
+   "agent_b": "strong_cyp3a4_inhibitor",
+   "severity": "major",
+   "mechanism": "Combined P-gp and strong CYP3A4 inhibition increases rivaroxaban AUC ~2.5-fold.",
+   "clinical_effect": "Increased bleeding.",
+   "management": "Avoid concomitant use.",
+   "evidence": "Xarelto USPI §7"
+  },
+  {
+   "agent_a": "apixaban",
+   "agent_b": "cyp3a4_inducer",
+   "severity": "major",
+   "mechanism": "Combined P-gp and strong CYP3A4 induction (rifampin, carbamazepine, phenytoin, St John's wort) reduces apixaban exposure ~50%.",
+   "clinical_effect": "Loss of anticoagulant effect; stroke/VTE risk.",
+   "management": "Avoid concomitant use.",
+   "evidence": "Eliquis USPI §7"
+  },
+  {
+   "agent_a": "rivaroxaban",
+   "agent_b": "cyp3a4_inducer",
+   "severity": "major",
+   "mechanism": "Combined P-gp and strong CYP3A4 induction reduces rivaroxaban exposure ~50%.",
+   "clinical_effect": "Loss of anticoagulant effect.",
+   "management": "Avoid concomitant use.",
+   "evidence": "Xarelto USPI §7"
+  },
+  {
+   "agent_a": "dabigatran",
+   "agent_b": "amiodarone",
+   "severity": "moderate",
+   "mechanism": "P-gp inhibition increases dabigatran exposure.",
+   "clinical_effect": "Increased bleeding, particularly with reduced renal function.",
+   "management": "No dose adjustment usually in normal renal function; monitor closely; in CrCl 30–50 consider 75 mg BID per label for dronedarone/ketoconazole.",
+   "evidence": "Pradaxa USPI §7"
+  },
+  {
+   "agent_a": "dabigatran",
+   "agent_b": "rifampin",
+   "severity": "major",
+   "mechanism": "P-gp induction lowers dabigatran exposure ~66%.",
+   "clinical_effect": "Loss of efficacy.",
+   "management": "Avoid concomitant use.",
+   "evidence": "Pradaxa USPI §7"
+  },
+  {
+   "agent_a": "heparin_lmwh",
+   "agent_b": "nsaid",
+   "severity": "major",
+   "mechanism": "Additive platelet inhibition and GI injury; increased epidural/spinal haematoma risk with neuraxial anaesthesia.",
+   "clinical_effect": "Increased bleeding.",
+   "management": "Avoid when possible; monitor for bleeding; see boxed warning on spinal/epidural haematoma.",
+   "evidence": "Lovenox USPI Boxed Warning, §7"
+  },
+  {
+   "agent_a": "heparin_lmwh",
+   "agent_b": "antiplatelet",
+   "severity": "moderate",
+   "mechanism": "Additive antihaemostatic effect.",
+   "clinical_effect": "Increased bleeding.",
+   "management": "Use when indicated (ACS) with monitoring of bleeding and platelets.",
+   "evidence": "Lovenox USPI §7"
+  },
+  {
+   "agent_a": "clopidogrel",
+   "agent_b": "ppi_cyp2c19",
+   "severity": "major",
+   "mechanism": "Omeprazole/esomeprazole inhibit CYP2C19, reducing conversion of the clopidogrel prodrug to its active thiol metabolite.",
+   "clinical_effect": "Reduced antiplatelet effect (~45% lower active metabolite with omeprazole 80 mg) and potential stent thrombosis.",
+   "management": "Avoid omeprazole and esomeprazole; if a PPI is needed, use pantoprazole (or an H2-blocker such as famotidine).",
+   "evidence": "Plavix USPI §7 and §12.3; FDA Drug Safety Communication 2009/2010"
+  },
+  {
+   "agent_a": "clopidogrel",
+   "agent_b": "nsaid",
+   "severity": "moderate",
+   "mechanism": "Additive platelet inhibition and GI mucosal injury.",
+   "clinical_effect": "Increased GI bleeding.",
+   "management": "Avoid regular NSAIDs; use PPI (pantoprazole) if combination is unavoidable.",
+   "evidence": "Plavix USPI §7"
+  },
+  {
+   "agent_a": "aspirin",
+   "agent_b": "ibuprofen",
+   "severity": "moderate",
+   "mechanism": "Ibuprofen competitively blocks aspirin's access to the platelet COX-1 Ser-529 acetylation site.",
+   "clinical_effect": "Attenuated cardioprotective antiplatelet effect of low-dose aspirin; added GI bleeding.",
+   "management": "Give ibuprofen at least 30 minutes after immediate-release aspirin or more than 8 hours before; prefer acetaminophen.",
+   "evidence": "FDA Science Paper 2006 (ibuprofen and aspirin); Aspirin labeling"
+  },
+  {
+   "agent_a": "antiplatelet",
+   "agent_b": "ssri",
+   "severity": "moderate",
+   "mechanism": "Platelet serotonin depletion adds to antiplatelet effect.",
+   "clinical_effect": "Increased GI bleeding.",
+   "management": "Monitor; consider PPI in patients with GI risk factors.",
+   "evidence": "SSRI class labeling (abnormal bleeding)"
+  },
+  {
+   "agent_a": "metformin",
+   "agent_b": "iodinated_contrast",
+   "severity": "major",
+   "mechanism": "Iodinated contrast can cause acute kidney injury, leading to metformin accumulation.",
+   "clinical_effect": "Risk of metformin-associated lactic acidosis.",
+   "management": "Stop metformin at the time of or before iodinated contrast imaging in patients with eGFR 30–60, liver disease, alcoholism or heart failure, or with intra-arterial contrast; re-evaluate eGFR 48 hours after and restart if renal function is stable.",
+   "evidence": "Glucophage/Metformin USPI §2.4, §5.1; ACR Manual on Contrast Media"
+  },
+  {
+   "agent_a": "metformin",
+   "agent_b": "topiramate",
+   "severity": "moderate",
+   "mechanism": "Carbonic anhydrase inhibition causes non-anion-gap metabolic acidosis; may increase metformin levels.",
+   "clinical_effect": "Increased risk of lactic/metabolic acidosis.",
+   "management": "Monitor bicarbonate and renal function.",
+   "evidence": "Metformin USPI §7"
+  },
+  {
+   "agent_a": "sulfonylurea",
+   "agent_b": "fluoroquinolone",
+   "severity": "moderate",
+   "mechanism": "Fluoroquinolones alter pancreatic beta-cell K-ATP channel function.",
+   "clinical_effect": "Severe dysglycaemia, particularly hypoglycaemia in older adults on sulfonylureas.",
+   "management": "Monitor blood glucose closely; counsel on hypoglycaemia symptoms.",
+   "evidence": "FDA Drug Safety Communication July 2018 (fluoroquinolone dysglycaemia)"
+  },
+  {
+   "agent_a": "sulfonylurea",
+   "agent_b": "sulfamethoxazole-trimethoprim",
+   "severity": "major",
+   "mechanism": "Sulfamethoxazole inhibits CYP2C9 metabolism of glipizide/glyburide/glimepiride; trimethoprim may add.",
+   "clinical_effect": "Severe hypoglycaemia (hospitalisation risk increased in older adults).",
+   "management": "Prefer an alternative antibiotic; otherwise reduce sulfonylurea dose and monitor glucose.",
+   "evidence": "Bactrim USPI §7; Juurlink et al., JAMA 2003"
+  },
+  {
+   "agent_a": "sulfonylurea",
+   "agent_b": "fluconazole",
+   "severity": "major",
+   "mechanism": "CYP2C9 inhibition reduces sulfonylurea clearance.",
+   "clinical_effect": "Hypoglycaemia.",
+   "management": "Monitor glucose; consider dose reduction.",
+   "evidence": "Diflucan USPI §7"
+  },
+  {
+   "agent_a": "insulin",
+   "agent_b": "beta_blocker",
+   "severity": "moderate",
+   "mechanism": "Beta-blockade masks adrenergic warning symptoms (tremor, palpitations) of hypoglycaemia and may delay recovery.",
+   "clinical_effect": "Unrecognised or prolonged hypoglycaemia.",
+   "management": "Use cardioselective agents; educate patients that sweating may remain the only warning sign; monitor glucose.",
+   "evidence": "Insulin glargine USPI §7; ADA Standards of Care"
+  },
+  {
+   "agent_a": "insulin",
+   "agent_b": "sulfonylurea",
+   "severity": "moderate",
+   "mechanism": "Additive insulin secretion/insulin effect.",
+   "clinical_effect": "Hypoglycaemia.",
+   "management": "Reduce sulfonylurea or insulin dose when combining; monitor glucose.",
+   "evidence": "ADA Standards of Care 2025 §9"
+  },
+  {
+   "agent_a": "sglt2_inhibitor",
+   "agent_b": "loop_diuretic",
+   "severity": "moderate",
+   "mechanism": "Additive osmotic/natriuretic diuresis.",
+   "clinical_effect": "Volume depletion, hypotension, prerenal AKI.",
+   "management": "Assess volume status; consider reducing diuretic dose when starting the SGLT2 inhibitor.",
+   "evidence": "Jardiance USPI §5, §7"
+  },
+  {
+   "agent_a": "sglt2_inhibitor",
+   "agent_b": "insulin",
+   "severity": "moderate",
+   "mechanism": "Additive glucose lowering.",
+   "clinical_effect": "Hypoglycaemia.",
+   "management": "Consider lowering insulin dose when initiating.",
+   "evidence": "Jardiance USPI §7"
+  },
+  {
+   "agent_a": "ace_inhibitor",
+   "agent_b": "potassium_sparing_diuretic",
+   "severity": "major",
+   "mechanism": "Both reduce renal potassium excretion (aldosterone suppression + mineralocorticoid receptor/ENaC blockade).",
+   "clinical_effect": "Hyperkalaemia, potentially life-threatening, especially with CKD, diabetes, older age.",
+   "management": "Avoid if K+ >5.0 mmol/L or eGFR <30; otherwise use low spironolactone dose (≤25 mg) and check K+ and creatinine at 3 days, 1 week, then monthly.",
+   "evidence": "Aldactone USPI §5, §7; RALES; 2022 AHA/ACC/HFSA HF guideline"
+  },
+  {
+   "agent_a": "arb",
+   "agent_b": "potassium_sparing_diuretic",
+   "severity": "major",
+   "mechanism": "Additive reduction in potassium excretion.",
+   "clinical_effect": "Hyperkalaemia.",
+   "management": "Same precautions as ACE inhibitor + MRA: baseline K+/eGFR, recheck within 1 week.",
+   "evidence": "Aldactone USPI §7; 2022 AHA/ACC/HFSA HF guideline"
+  },
+  {
+   "agent_a": "ace_inhibitor",
+   "agent_b": "potassium_supplement",
+   "severity": "moderate",
+   "mechanism": "ACE inhibitors reduce aldosterone-mediated potassium excretion.",
+   "clinical_effect": "Hyperkalaemia.",
+   "management": "Avoid routine potassium supplements unless hypokalaemia is documented; monitor K+.",
+   "evidence": "Lisinopril USPI §7"
+  },
+  {
+   "agent_a": "arb",
+   "agent_b": "potassium_supplement",
+   "severity": "moderate",
+   "mechanism": "ARBs reduce aldosterone-mediated potassium excretion.",
+   "clinical_effect": "Hyperkalaemia.",
+   "management": "Monitor serum potassium.",
+   "evidence": "Losartan USPI §7"
+  },
+  {
+   "agent_a": "potassium_sparing_diuretic",
+   "agent_b": "potassium_supplement",
+   "severity": "major",
+   "mechanism": "Additive potassium retention/load.",
+   "clinical_effect": "Severe hyperkalaemia.",
+   "management": "Generally avoid; if used, frequent potassium monitoring.",
+   "evidence": "Aldactone USPI §7"
+  },
+  {
+   "agent_a": "ace_inhibitor",
+   "agent_b": "arb",
+   "severity": "major",
+   "mechanism": "Dual RAAS blockade.",
+   "clinical_effect": "Hyperkalaemia, hypotension and acute kidney injury without cardiovascular or renal benefit.",
+   "management": "Avoid combined use (ONTARGET, VA NEPHRON-D).",
+   "evidence": "Lisinopril USPI §7; ONTARGET (NEJM 2008); VA NEPHRON-D (NEJM 2013)"
+  },
+  {
+   "agent_a": "ace_inhibitor",
+   "agent_b": "sacubitril-valsartan",
+   "severity": "contraindicated",
+   "mechanism": "Neprilysin inhibition plus ACE inhibition both increase bradykinin.",
+   "clinical_effect": "Angioedema.",
+   "management": "Contraindicated; allow a 36-hour washout after the last ACE inhibitor dose before starting sacubitril/valsartan.",
+   "evidence": "Entresto USPI §4, §7"
+  },
+  {
+   "agent_a": "ace_inhibitor",
+   "agent_b": "nsaid",
+   "severity": "moderate",
+   "mechanism": "NSAIDs inhibit renal prostaglandins (afferent vasodilation) while ACE inhibitors dilate the efferent arteriole.",
+   "clinical_effect": "Reduced antihypertensive effect, acute kidney injury and hyperkalaemia, especially with a diuretic ('triple whammy').",
+   "management": "Avoid in CKD, volume depletion or older adults; otherwise monitor BP, creatinine and potassium.",
+   "evidence": "Lisinopril USPI §7; KDIGO 2024 CKD guideline"
+  },
+  {
+   "agent_a": "arb",
+   "agent_b": "nsaid",
+   "severity": "moderate",
+   "mechanism": "NSAID inhibition of renal prostaglandins plus angiotensin II receptor blockade.",
+   "clinical_effect": "Reduced BP control, AKI, hyperkalaemia.",
+   "management": "Avoid in CKD/elderly; monitor renal function and potassium.",
+   "evidence": "Losartan USPI §7"
+  },
+  {
+   "agent_a": "ace_inhibitor",
+   "agent_b": "sulfamethoxazole-trimethoprim",
+   "severity": "major",
+   "mechanism": "Trimethoprim blocks the distal-tubule epithelial sodium channel (amiloride-like), reducing potassium excretion.",
+   "clinical_effect": "Hyperkalaemia and sudden death risk in older adults on RAAS inhibitors.",
+   "management": "Prefer alternative antibiotic; otherwise check potassium within 3–5 days.",
+   "evidence": "Antoniou et al., BMJ 2015; Bactrim USPI §5"
+  },
+  {
+   "agent_a": "arb",
+   "agent_b": "sulfamethoxazole-trimethoprim",
+   "severity": "major",
+   "mechanism": "Trimethoprim ENaC blockade plus ARB.",
+   "clinical_effect": "Hyperkalaemia.",
+   "management": "Prefer alternative antibiotic; monitor K+.",
+   "evidence": "Antoniou et al., BMJ 2015"
+  },
+  {
+   "agent_a": "potassium_sparing_diuretic",
+   "agent_b": "sulfamethoxazole-trimethoprim",
+   "severity": "major",
+   "mechanism": "Additive ENaC/mineralocorticoid blockade.",
+   "clinical_effect": "Hyperkalaemia.",
+   "management": "Avoid or monitor potassium closely.",
+   "evidence": "Antoniou et al., CMAJ 2011"
+  },
+  {
+   "agent_a": "loop_diuretic",
+   "agent_b": "nsaid",
+   "severity": "moderate",
+   "mechanism": "NSAIDs blunt prostaglandin-mediated natriuresis.",
+   "clinical_effect": "Reduced diuretic effect, fluid retention, heart failure decompensation, AKI.",
+   "management": "Avoid NSAIDs in heart failure; monitor weight, BP and renal function.",
+   "evidence": "Furosemide USPI §7; 2022 AHA/ACC/HFSA HF guideline"
+  },
+  {
+   "agent_a": "lithium",
+   "agent_b": "nsaid",
+   "severity": "major",
+   "mechanism": "NSAIDs reduce renal prostaglandin synthesis and glomerular filtration, decreasing lithium clearance.",
+   "clinical_effect": "Lithium levels rise ~15–40% (or more) with risk of toxicity (tremor, confusion, ataxia, arrhythmia).",
+   "management": "Avoid; if unavoidable, reduce lithium dose and check serum lithium within 4–5 days.",
+   "evidence": "Lithium USPI §7"
+  },
+  {
+   "agent_a": "lithium",
+   "agent_b": "ace_inhibitor",
+   "severity": "major",
+   "mechanism": "Reduced aldosterone/sodium depletion increases proximal tubular lithium reabsorption.",
+   "clinical_effect": "Lithium toxicity (levels may rise >30%).",
+   "management": "Avoid if possible; otherwise monitor lithium levels and renal function frequently.",
+   "evidence": "Lithium USPI §7"
+  },
+  {
+   "agent_a": "lithium",
+   "agent_b": "arb",
+   "severity": "major",
+   "mechanism": "Increased proximal lithium reabsorption.",
+   "clinical_effect": "Lithium toxicity.",
+   "management": "Monitor lithium levels closely when starting or changing dose.",
+   "evidence": "Lithium USPI §7"
+  },
+  {
+   "agent_a": "lithium",
+   "agent_b": "thiazide_diuretic",
+   "severity": "major",
+   "mechanism": "Thiazide-induced sodium depletion increases proximal tubular lithium reabsorption.",
+   "clinical_effect": "Lithium levels increase ~25–40%; toxicity.",
+   "management": "Avoid or reduce lithium dose (~25–50%) and monitor levels within 1 week.",
+   "evidence": "Lithium USPI §7"
+  },
+  {
+   "agent_a": "lithium",
+   "agent_b": "loop_diuretic",
+   "severity": "moderate",
+   "mechanism": "Volume/sodium depletion can increase lithium reabsorption (less than thiazides).",
+   "clinical_effect": "Possible lithium accumulation.",
+   "management": "Monitor lithium levels and hydration.",
+   "evidence": "Lithium USPI §7"
+  },
+  {
+   "agent_a": "ssri",
+   "agent_b": "maoi",
+   "severity": "contraindicated",
+   "mechanism": "Combined inhibition of serotonin reuptake and monoamine oxidase.",
+   "clinical_effect": "Serotonin syndrome (hyperthermia, rigidity, clonus, autonomic instability) — potentially fatal.",
+   "management": "Contraindicated. Allow 14 days after stopping an MAOI before starting an SSRI, and 14 days after stopping an SSRI (5 weeks after fluoxetine) before starting an MAOI.",
+   "evidence": "Sertraline, Fluoxetine, Nardil USPI §4"
+  },
+  {
+   "agent_a": "snri",
+   "agent_b": "maoi",
+   "severity": "contraindicated",
+   "mechanism": "Serotonin + norepinephrine reuptake inhibition with MAO inhibition.",
+   "clinical_effect": "Serotonin syndrome and hypertensive reactions.",
+   "management": "Contraindicated; 14-day washout (7 days after venlafaxine before an MAOI per label).",
+   "evidence": "Effexor/Cymbalta USPI §4"
+  },
+  {
+   "agent_a": "tramadol",
+   "agent_b": "maoi",
+   "severity": "contraindicated",
+   "mechanism": "Tramadol inhibits serotonin/norepinephrine reuptake.",
+   "clinical_effect": "Serotonin syndrome, seizures.",
+   "management": "Contraindicated within 14 days of an MAOI.",
+   "evidence": "Ultram USPI §4"
+  },
+  {
+   "agent_a": "maoi",
+   "agent_b": "meperidine",
+   "severity": "contraindicated",
+   "mechanism": "Meperidine blocks serotonin reuptake.",
+   "clinical_effect": "Serotonin syndrome, fatal reactions reported.",
+   "management": "Contraindicated.",
+   "evidence": "Demerol USPI §4"
+  },
+  {
+   "agent_a": "maoi",
+   "agent_b": "dextromethorphan",
+   "severity": "contraindicated",
+   "mechanism": "Dextromethorphan inhibits serotonin reuptake.",
+   "clinical_effect": "Serotonin syndrome.",
+   "management": "Contraindicated.",
+   "evidence": "Nardil USPI §4"
+  },
+  {
+   "agent_a": "maoi",
+   "agent_b": "sympathomimetic",
+   "severity": "contraindicated",
+   "mechanism": "Indirect sympathomimetics release norepinephrine stores increased by MAO inhibition.",
+   "clinical_effect": "Hypertensive crisis.",
+   "management": "Contraindicated.",
+   "evidence": "Nardil USPI §4"
+  },
+  {
+   "agent_a": "linezolid",
+   "agent_b": "ssri",
+   "severity": "major",
+   "mechanism": "Linezolid is a reversible, non-selective MAO inhibitor.",
+   "clinical_effect": "Serotonin syndrome.",
+   "management": "Avoid. In urgent situations, stop the serotonergic drug and monitor for serotonin toxicity for 2 weeks (5 weeks for fluoxetine) or 24 h after the last linezolid dose.",
+   "evidence": "FDA Drug Safety Communication 2011; Zyvox USPI §5"
+  },
+  {
+   "agent_a": "linezolid",
+   "agent_b": "snri",
+   "severity": "major",
+   "mechanism": "MAO inhibition by linezolid plus SNRI.",
+   "clinical_effect": "Serotonin syndrome.",
+   "management": "Avoid; same management as linezolid + SSRI.",
+   "evidence": "FDA Drug Safety Communication 2011"
+  },
+  {
+   "agent_a": "tramadol",
+   "agent_b": "ssri",
+   "severity": "major",
+   "mechanism": "Additive serotonergic effect; fluoxetine/paroxetine also inhibit CYP2D6 (less active O-desmethyltramadol, more parent drug).",
+   "clinical_effect": "Serotonin syndrome, lowered seizure threshold, reduced analgesia.",
+   "management": "Avoid when possible; use lowest dose and monitor for serotonin toxicity and seizures.",
+   "evidence": "Ultram USPI §5, §7"
+  },
+  {
+   "agent_a": "ssri",
+   "agent_b": "triptan",
+   "severity": "moderate",
+   "mechanism": "Additive 5-HT effects.",
+   "clinical_effect": "Serotonin syndrome (rare).",
+   "management": "Combination is commonly used; counsel patient and monitor for serotonin toxicity symptoms.",
+   "evidence": "FDA Public Health Advisory 2006; AHS position paper 2010"
+  },
+  {
+   "agent_a": "ssri",
+   "agent_b": "nsaid",
+   "severity": "moderate",
+   "mechanism": "SSRI platelet serotonin depletion plus NSAID gastric injury.",
+   "clinical_effect": "Upper GI bleeding risk increased several-fold.",
+   "management": "Avoid or add a PPI; prefer acetaminophen.",
+   "evidence": "SSRI class labeling; de Abajo et al."
+  },
+  {
+   "agent_a": "tamoxifen",
+   "agent_b": "strong_cyp2d6_inhibitor",
+   "severity": "major",
+   "mechanism": "Strong CYP2D6 inhibition (fluoxetine, paroxetine, bupropion) reduces formation of the active metabolite endoxifen.",
+   "clinical_effect": "Possible reduced efficacy of tamoxifen for breast cancer.",
+   "management": "Avoid; prefer venlafaxine or citalopram/escitalopram if an antidepressant is needed.",
+   "evidence": "NCCN guidance; Soltamox USPI §7"
+  },
+  {
+   "agent_a": "statin_cyp3a4",
+   "agent_b": "strong_cyp3a4_inhibitor",
+   "severity": "contraindicated",
+   "mechanism": "Strong CYP3A4 inhibition increases simvastatin/lovastatin acid exposure ≥10-fold.",
+   "clinical_effect": "Myopathy and rhabdomyolysis with acute kidney injury.",
+   "management": "Contraindicated. Suspend simvastatin/lovastatin during a short antibiotic course, or use a non-interacting statin (pravastatin, rosuvastatin) or antibiotic (azithromycin).",
+   "evidence": "Zocor USPI §4, §7; Mevacor USPI §4"
+  },
+  {
+   "agent_a": "simvastatin",
+   "agent_b": "clarithromycin",
+   "severity": "contraindicated",
+   "mechanism": "Clarithromycin is a strong CYP3A4 inhibitor.",
+   "clinical_effect": "Rhabdomyolysis.",
+   "management": "Contraindicated: hold simvastatin during the clarithromycin course or use azithromycin.",
+   "evidence": "Zocor USPI §4; Biaxin USPI §4"
+  },
+  {
+   "agent_a": "atorvastatin",
+   "agent_b": "clarithromycin",
+   "severity": "moderate",
+   "mechanism": "CYP3A4 inhibition increases atorvastatin exposure ~4-fold.",
+   "clinical_effect": "Myopathy risk.",
+   "management": "Do not exceed atorvastatin 20 mg/day during clarithromycin therapy.",
+   "evidence": "Lipitor USPI §2.6, §7"
+  },
+  {
+   "agent_a": "atorvastatin",
+   "agent_b": "ritonavir",
+   "severity": "major",
+   "mechanism": "CYP3A4 inhibition by ritonavir-boosted regimens.",
+   "clinical_effect": "Myopathy/rhabdomyolysis.",
+   "management": "Use the lowest atorvastatin dose (≤20 mg with darunavir/ritonavir) and monitor; prefer rosuvastatin or pravastatin.",
+   "evidence": "Lipitor USPI §7"
+  },
+  {
+   "agent_a": "simvastatin",
+   "agent_b": "amiodarone",
+   "severity": "major",
+   "mechanism": "Amiodarone inhibits CYP3A4.",
+   "clinical_effect": "Myopathy/rhabdomyolysis.",
+   "management": "Do not exceed simvastatin 20 mg/day.",
+   "evidence": "Zocor USPI §2.3, §7"
+  },
+  {
+   "agent_a": "simvastatin",
+   "agent_b": "dhp_ccb",
+   "severity": "moderate",
+   "mechanism": "Amlodipine weakly inhibits CYP3A4.",
+   "clinical_effect": "Increased myopathy risk.",
+   "management": "Do not exceed simvastatin 20 mg/day with amlodipine.",
+   "evidence": "Zocor USPI §7"
+  },
+  {
+   "agent_a": "simvastatin",
+   "agent_b": "non_dhp_ccb",
+   "severity": "major",
+   "mechanism": "Diltiazem/verapamil are moderate CYP3A4 inhibitors.",
+   "clinical_effect": "Myopathy/rhabdomyolysis.",
+   "management": "Do not exceed simvastatin 10 mg/day.",
+   "evidence": "Zocor USPI §7"
+  },
+  {
+   "agent_a": "statin",
+   "agent_b": "gemfibrozil",
+   "severity": "major",
+   "mechanism": "Gemfibrozil inhibits statin glucuronidation and OATP1B1 uptake.",
+   "clinical_effect": "Myopathy and rhabdomyolysis (simvastatin + gemfibrozil is contraindicated).",
+   "management": "Avoid; use fenofibrate if a fibrate is needed.",
+   "evidence": "Zocor USPI §4; Lopid USPI §7"
+  },
+  {
+   "agent_a": "fluoroquinolone",
+   "agent_b": "polyvalent_cation",
+   "severity": "major",
+   "mechanism": "Chelation of the quinolone by Ca2+, Mg2+, Al3+, Fe2+, Zn2+ in the gut.",
+   "clinical_effect": "Absorption reduced by 25–90%; treatment failure and resistance.",
+   "management": "Give ciprofloxacin at least 2 hours before or 6 hours after polyvalent cation products.",
+   "evidence": "Cipro USPI §2.4, §7"
+  },
+  {
+   "agent_a": "tetracycline",
+   "agent_b": "polyvalent_cation",
+   "severity": "major",
+   "mechanism": "Chelation in the GI tract.",
+   "clinical_effect": "Markedly reduced antibiotic absorption.",
+   "management": "Separate doses by at least 2–3 hours (take doxycycline before the cation product).",
+   "evidence": "Vibramycin USPI §7"
+  },
+  {
+   "agent_a": "levothyroxine",
+   "agent_b": "polyvalent_cation",
+   "severity": "moderate",
+   "mechanism": "Binding of levothyroxine in the GI tract by calcium, iron, aluminium, sevelamer.",
+   "clinical_effect": "Reduced levothyroxine absorption; elevated TSH.",
+   "management": "Separate administration by at least 4 hours; monitor TSH.",
+   "evidence": "Synthroid USPI §7"
+  },
+  {
+   "agent_a": "levothyroxine",
+   "agent_b": "ppi_cyp2c19",
+   "severity": "minor",
+   "mechanism": "Reduced gastric acidity may decrease levothyroxine tablet dissolution.",
+   "clinical_effect": "Possible TSH rise.",
+   "management": "Monitor TSH after starting long-term PPI therapy.",
+   "evidence": "Synthroid USPI §7"
+  },
+  {
+   "agent_a": "digoxin",
+   "agent_b": "amiodarone",
+   "severity": "major",
+   "mechanism": "Amiodarone inhibits P-glycoprotein and renal/non-renal digoxin clearance.",
+   "clinical_effect": "Serum digoxin roughly doubles; bradycardia, AV block, digoxin toxicity.",
+   "management": "Reduce digoxin dose by 30–50% (or stop) when starting amiodarone; monitor serum digoxin and ECG.",
+   "evidence": "Lanoxin USPI §7; Cordarone USPI §7"
+  },
+  {
+   "agent_a": "digoxin",
+   "agent_b": "clarithromycin",
+   "severity": "major",
+   "mechanism": "P-gp inhibition (and loss of gut flora that inactivate digoxin).",
+   "clinical_effect": "Digoxin toxicity.",
+   "management": "Avoid or monitor digoxin levels; consider azithromycin.",
+   "evidence": "Lanoxin USPI §7"
+  },
+  {
+   "agent_a": "digoxin",
+   "agent_b": "non_dhp_ccb",
+   "severity": "major",
+   "mechanism": "Verapamil (and to a lesser degree diltiazem) inhibits P-gp and adds AV-nodal depression.",
+   "clinical_effect": "Increased digoxin levels, bradycardia, heart block.",
+   "management": "Reduce digoxin dose and monitor levels and heart rate.",
+   "evidence": "Lanoxin USPI §7"
+  },
+  {
+   "agent_a": "digoxin",
+   "agent_b": "loop_diuretic",
+   "severity": "moderate",
+   "mechanism": "Diuretic-induced hypokalaemia and hypomagnesaemia sensitise the myocardium to digoxin.",
+   "clinical_effect": "Digoxin toxicity/arrhythmia at 'normal' levels.",
+   "management": "Monitor potassium and magnesium; keep K+ 4.0–5.0 mmol/L.",
+   "evidence": "Lanoxin USPI §7"
+  },
+  {
+   "agent_a": "digoxin",
+   "agent_b": "thiazide_diuretic",
+   "severity": "moderate",
+   "mechanism": "Thiazide-induced hypokalaemia/hypomagnesaemia.",
+   "clinical_effect": "Increased digoxin arrhythmia risk.",
+   "management": "Monitor electrolytes.",
+   "evidence": "Lanoxin USPI §7"
+  },
+  {
+   "agent_a": "qt_prolonging",
+   "agent_b": "qt_prolonging",
+   "severity": "major",
+   "mechanism": "Additive blockade of the cardiac IKr (hERG) potassium current.",
+   "clinical_effect": "QTc prolongation and torsades de pointes, especially with hypokalaemia, hypomagnesaemia, bradycardia or female sex.",
+   "management": "Avoid combining QT-prolonging drugs where possible; obtain baseline ECG and electrolytes; avoid if QTc >500 ms.",
+   "evidence": "CredibleMeds; AHA/ACCF Scientific Statement on drug-induced QT prolongation 2010"
+  },
+  {
+   "agent_a": "amiodarone",
+   "agent_b": "beta_blocker",
+   "severity": "moderate",
+   "mechanism": "Additive negative chronotropic and dromotropic effects.",
+   "clinical_effect": "Bradycardia, AV block, hypotension.",
+   "management": "Monitor heart rate and ECG; adjust doses.",
+   "evidence": "Cordarone USPI §7"
+  },
+  {
+   "agent_a": "amiodarone",
+   "agent_b": "sofosbuvir",
+   "severity": "major",
+   "mechanism": "Mechanism not fully established; possibly P-gp and direct cardiac effects.",
+   "clinical_effect": "Symptomatic or fatal bradycardia.",
+   "management": "Not recommended; if unavoidable, cardiac monitoring in hospital for 48 h.",
+   "evidence": "FDA Drug Safety Communication 2015; Sovaldi USPI §5"
+  },
+  {
+   "agent_a": "beta_blocker",
+   "agent_b": "non_dhp_ccb",
+   "severity": "major",
+   "mechanism": "Additive negative inotropic, chronotropic and AV-nodal effects.",
+   "clinical_effect": "Severe bradycardia, heart block, heart failure exacerbation (especially IV verapamil).",
+   "management": "Avoid the combination in heart failure or conduction disease; otherwise monitor HR, BP and ECG.",
+   "evidence": "Verapamil USPI §7"
+  },
+  {
+   "agent_a": "nitrate",
+   "agent_b": "pde5_inhibitor",
+   "severity": "contraindicated",
+   "mechanism": "Both increase cGMP (NO donation + PDE5 inhibition), causing synergistic vasodilation.",
+   "clinical_effect": "Profound, potentially fatal hypotension.",
+   "management": "Contraindicated. Do not give a nitrate within 24 hours of sildenafil or 48 hours of tadalafil.",
+   "evidence": "Viagra/Cialis USPI §4"
+  },
+  {
+   "agent_a": "pde5_inhibitor",
+   "agent_b": "strong_cyp3a4_inhibitor",
+   "severity": "major",
+   "mechanism": "CYP3A4 inhibition markedly increases sildenafil/tadalafil exposure (e.g., ritonavir ~11-fold for sildenafil).",
+   "clinical_effect": "Hypotension, syncope, priapism.",
+   "management": "Use reduced doses (sildenafil 25 mg every 48 h with ritonavir; tadalafil max 10 mg/72 h).",
+   "evidence": "Viagra USPI §7; Cialis USPI §7"
+  },
+  {
+   "agent_a": "opioid",
+   "agent_b": "benzodiazepine",
+   "severity": "major",
+   "mechanism": "Additive CNS and respiratory depression.",
+   "clinical_effect": "Profound sedation, respiratory depression, coma and death (FDA boxed warning).",
+   "management": "Avoid co-prescribing; if necessary use lowest doses, shortest duration, prescribe naloxone and counsel the patient.",
+   "evidence": "FDA Boxed Warning 2016 (opioids and benzodiazepines); CDC Opioid Guideline 2022"
+  },
+  {
+   "agent_a": "opioid",
+   "agent_b": "gabapentinoid",
+   "severity": "major",
+   "mechanism": "Additive CNS depression; gabapentin also increases opioid absorption.",
+   "clinical_effect": "Respiratory depression, especially in elderly, COPD or renal impairment.",
+   "management": "Start gabapentinoid at low dose, titrate slowly, monitor respiratory status; adjust for renal function.",
+   "evidence": "FDA Drug Safety Communication Dec 2019"
+  },
+  {
+   "agent_a": "opioid",
+   "agent_b": "anticholinergic",
+   "severity": "moderate",
+   "mechanism": "Additive constipation, urinary retention and CNS effects.",
+   "clinical_effect": "Ileus, urinary retention, sedation and falls in older adults.",
+   "management": "Avoid where possible in older adults (Beers); monitor bowel function.",
+   "evidence": "2023 AGS Beers Criteria"
+  },
+  {
+   "agent_a": "carbamazepine",
+   "agent_b": "clarithromycin",
+   "severity": "major",
+   "mechanism": "Clarithromycin inhibits CYP3A4, the main carbamazepine metabolic pathway.",
+   "clinical_effect": "Carbamazepine toxicity (ataxia, diplopia, nausea, hyponatraemia).",
+   "management": "Use azithromycin instead or monitor carbamazepine levels and reduce dose.",
+   "evidence": "Tegretol USPI §7"
+  },
+  {
+   "agent_a": "cyp3a4_inducer",
+   "agent_b": "combined_oral_contraceptive",
+   "severity": "major",
+   "mechanism": "Induction of CYP3A4 increases metabolism of ethinyl estradiol and progestins.",
+   "clinical_effect": "Contraceptive failure and unintended pregnancy.",
+   "management": "Use a non-hormonal or high-efficacy method unaffected by inducers (IUD, depot medroxyprogesterone) and continue for 28 days after stopping the inducer.",
+   "evidence": "CDC US MEC 2024; Tegretol USPI §7"
+  },
+  {
+   "agent_a": "valproic acid",
+   "agent_b": "carbapenem",
+   "severity": "major",
+   "mechanism": "Carbapenems inhibit acylpeptide hydrolase, blocking hydrolysis of valproate-glucuronide.",
+   "clinical_effect": "Valproate levels fall 60–100% within 24 h; breakthrough seizures.",
+   "management": "Avoid; use alternative antibiotic or add another antiseizure medicine.",
+   "evidence": "Depakote USPI §7; Merrem USPI §7"
+  },
+  {
+   "agent_a": "lamotrigine",
+   "agent_b": "valproic acid",
+   "severity": "major",
+   "mechanism": "Valproate inhibits lamotrigine glucuronidation, roughly doubling its half-life.",
+   "clinical_effect": "Increased lamotrigine levels and risk of serious rash (SJS/TEN).",
+   "management": "Use the valproate-specific lamotrigine titration (about half the usual dose).",
+   "evidence": "Lamictal USPI Boxed Warning, §2.1"
+  },
+  {
+   "agent_a": "phenytoin",
+   "agent_b": "fluconazole",
+   "severity": "major",
+   "mechanism": "CYP2C9 inhibition reduces phenytoin clearance (non-linear kinetics).",
+   "clinical_effect": "Phenytoin toxicity (nystagmus, ataxia).",
+   "management": "Monitor phenytoin levels and reduce dose.",
+   "evidence": "Dilantin USPI §7"
+  },
+  {
+   "agent_a": "theophylline",
+   "agent_b": "ciprofloxacin",
+   "severity": "major",
+   "mechanism": "CYP1A2 inhibition reduces theophylline clearance.",
+   "clinical_effect": "Theophylline toxicity: seizures, arrhythmias.",
+   "management": "Avoid or monitor theophylline levels and reduce dose.",
+   "evidence": "Cipro USPI Boxed Warning context, §7"
+  },
+  {
+   "agent_a": "tizanidine",
+   "agent_b": "ciprofloxacin",
+   "severity": "contraindicated",
+   "mechanism": "Strong CYP1A2 inhibition increases tizanidine AUC ~10-fold.",
+   "clinical_effect": "Severe hypotension and sedation.",
+   "management": "Contraindicated.",
+   "evidence": "Zanaflex USPI §4; Cipro USPI §4"
+  },
+  {
+   "agent_a": "calcineurin_inhibitor",
+   "agent_b": "strong_cyp3a4_inhibitor",
+   "severity": "major",
+   "mechanism": "CYP3A4/P-gp inhibition increases tacrolimus/cyclosporine levels several-fold.",
+   "clinical_effect": "Nephrotoxicity, neurotoxicity, hyperkalaemia, QT prolongation.",
+   "management": "Avoid; if required, reduce dose (often 50–75%) with close trough level monitoring.",
+   "evidence": "Prograf USPI §7"
+  },
+  {
+   "agent_a": "calcineurin_inhibitor",
+   "agent_b": "cyp3a4_inducer",
+   "severity": "major",
+   "mechanism": "CYP3A4/P-gp induction lowers tacrolimus/cyclosporine levels.",
+   "clinical_effect": "Subtherapeutic levels and graft rejection.",
+   "management": "Avoid; otherwise increase dose with close trough monitoring.",
+   "evidence": "Prograf USPI §7"
+  },
+  {
+   "agent_a": "calcineurin_inhibitor",
+   "agent_b": "potassium_sparing_diuretic",
+   "severity": "moderate",
+   "mechanism": "Calcineurin inhibitors reduce renal potassium excretion.",
+   "clinical_effect": "Hyperkalaemia.",
+   "management": "Monitor potassium.",
+   "evidence": "Prograf USPI §5"
+  },
+  {
+   "agent_a": "calcineurin_inhibitor",
+   "agent_b": "nsaid",
+   "severity": "major",
+   "mechanism": "Additive renal vasoconstriction.",
+   "clinical_effect": "Acute kidney injury.",
+   "management": "Avoid NSAIDs in transplant recipients.",
+   "evidence": "Prograf USPI §7; KDIGO transplant guideline"
+  },
+  {
+   "agent_a": "allopurinol",
+   "agent_b": "thiopurine",
+   "severity": "major",
+   "mechanism": "Xanthine oxidase inhibition blocks inactivation of 6-mercaptopurine.",
+   "clinical_effect": "Severe, potentially fatal myelosuppression.",
+   "management": "Avoid, or reduce azathioprine/mercaptopurine dose to one-third to one-quarter with close CBC monitoring.",
+   "evidence": "Imuran USPI §7; Zyloprim USPI §7"
+  },
+  {
+   "agent_a": "methotrexate",
+   "agent_b": "sulfamethoxazole-trimethoprim",
+   "severity": "major",
+   "mechanism": "Additive antifolate effect and reduced renal tubular secretion of methotrexate.",
+   "clinical_effect": "Pancytopenia and mucositis, even with low-dose weekly methotrexate.",
+   "management": "Avoid; choose an alternative antibiotic.",
+   "evidence": "Methotrexate USPI §7"
+  },
+  {
+   "agent_a": "methotrexate",
+   "agent_b": "nsaid",
+   "severity": "major",
+   "mechanism": "Reduced renal methotrexate clearance.",
+   "clinical_effect": "Methotrexate toxicity (myelosuppression, GI, renal) — mainly with high-dose MTX; caution with low-dose RA regimens and CKD.",
+   "management": "Avoid with high-dose MTX; with low-dose regimens monitor CBC and renal function.",
+   "evidence": "Methotrexate USPI §7"
+  },
+  {
+   "agent_a": "methotrexate",
+   "agent_b": "ppi_cyp2c19",
+   "severity": "moderate",
+   "mechanism": "PPIs may reduce renal elimination of methotrexate (H+/K+ ATPase in tubule).",
+   "clinical_effect": "Elevated methotrexate levels with high-dose therapy.",
+   "management": "Consider holding PPI around high-dose MTX.",
+   "evidence": "Methotrexate USPI §7"
+  },
+  {
+   "agent_a": "colchicine",
+   "agent_b": "strong_cyp3a4_inhibitor",
+   "severity": "major",
+   "mechanism": "CYP3A4 and P-gp inhibition increase colchicine exposure.",
+   "clinical_effect": "Fatal colchicine toxicity (myopathy, pancytopenia, multi-organ failure); contraindicated with renal or hepatic impairment.",
+   "management": "Avoid; if required reduce colchicine dose per label; contraindicated if renal/hepatic impairment.",
+   "evidence": "Colcrys USPI §2.4, §4, §7"
+  },
+  {
+   "agent_a": "corticosteroid",
+   "agent_b": "nsaid",
+   "severity": "moderate",
+   "mechanism": "Additive gastric mucosal injury.",
+   "clinical_effect": "Peptic ulcer and GI bleeding.",
+   "management": "Add PPI gastroprotection; use the lowest effective doses.",
+   "evidence": "Prednisone labeling; ACG guidelines"
+  },
+  {
+   "agent_a": "fluoroquinolone",
+   "agent_b": "corticosteroid",
+   "severity": "major",
+   "mechanism": "Additive collagen/tendon toxicity.",
+   "clinical_effect": "Tendinitis and tendon rupture (boxed warning), especially age >60.",
+   "management": "Avoid combination where possible; counsel to stop at first tendon pain.",
+   "evidence": "Levaquin/Cipro USPI Boxed Warning"
+  },
+  {
+   "agent_a": "aminoglycoside",
+   "agent_b": "loop_diuretic",
+   "severity": "moderate",
+   "mechanism": "Additive ototoxicity (and nephrotoxicity with volume depletion).",
+   "clinical_effect": "Hearing loss, renal injury.",
+   "management": "Avoid high-dose loop diuretics; monitor drug levels, renal function and hearing.",
+   "evidence": "Gentamicin USPI Boxed Warning"
+  },
+  {
+   "agent_a": "aminoglycoside",
+   "agent_b": "vancomycin",
+   "severity": "moderate",
+   "mechanism": "Additive nephrotoxicity.",
+   "clinical_effect": "Acute kidney injury.",
+   "management": "Monitor serum creatinine and drug levels.",
+   "evidence": "Vancomycin USPI §5"
+  },
+  {
+   "agent_a": "vancomycin",
+   "agent_b": "piperacillin-tazobactam",
+   "severity": "moderate",
+   "mechanism": "Mechanism unclear; possible additive tubular injury.",
+   "clinical_effect": "Higher incidence of acute kidney injury than vancomycin + cefepime/meropenem.",
+   "management": "Monitor creatinine daily; consider alternative beta-lactam in high-risk patients.",
+   "evidence": "Luther et al., Crit Care Med 2018 (meta-analysis)"
+  },
+  {
+   "agent_a": "allopurinol",
+   "agent_b": "penicillin",
+   "severity": "minor",
+   "mechanism": "Unknown; possibly hyperuricaemia-related.",
+   "clinical_effect": "Increased incidence of rash with ampicillin/amoxicillin.",
+   "management": "Monitor for rash.",
+   "evidence": "Zyloprim USPI §7"
+  }
+ ],
+ "renal_rules": [
+  {
+   "agent": "metformin",
+   "metric": "egfr",
+   "threshold": 30,
+   "severity": "contraindicated",
+   "recommendation": "Contraindicated when eGFR <30 mL/min/1.73m² (risk of lactic acidosis).",
+   "evidence": "Metformin USPI §4, §5.1"
+  },
+  {
+   "agent": "metformin",
+   "metric": "egfr",
+   "threshold": 45,
+   "severity": "moderate",
+   "recommendation": "Do not initiate when eGFR 30–45; if eGFR falls below 45 in a current user, assess benefit–risk and limit to 1000 mg/day.",
+   "evidence": "Metformin USPI §2.3; ADA/KDIGO 2022 consensus"
+  },
+  {
+   "agent": "nsaid",
+   "metric": "egfr",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "Avoid NSAIDs when eGFR <30 (risk of AKI, hyperkalaemia, CKD progression).",
+   "evidence": "KDIGO 2024 CKD guideline; 2023 AGS Beers Criteria"
+  },
+  {
+   "agent": "nitrofurantoin",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "Avoid when CrCl <30 mL/min: inadequate urinary concentrations and accumulation (pulmonary/hepatic/neuro toxicity).",
+   "evidence": "2023 AGS Beers Criteria"
+  },
+  {
+   "agent": "dabigatran",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "CrCl 15–30: AF dose 75 mg BID (US label); not recommended for VTE treatment; CrCl <15 or dialysis: avoid.",
+   "evidence": "Pradaxa USPI §2"
+  },
+  {
+   "agent": "rivaroxaban",
+   "metric": "crcl",
+   "threshold": 50,
+   "severity": "moderate",
+   "recommendation": "AF: reduce to 15 mg once daily with the evening meal when CrCl ≤50 mL/min.",
+   "evidence": "Xarelto USPI §2.3"
+  },
+  {
+   "agent": "rivaroxaban",
+   "metric": "crcl",
+   "threshold": 15,
+   "severity": "major",
+   "recommendation": "Avoid when CrCl <15 mL/min.",
+   "evidence": "Xarelto USPI §2.3, §8.6"
+  },
+  {
+   "agent": "enoxaparin",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "CrCl <30: reduce to 1 mg/kg SC once daily (treatment) or 30 mg once daily (prophylaxis); monitor anti-Xa.",
+   "evidence": "Lovenox USPI §2.6"
+  },
+  {
+   "agent": "gabapentin",
+   "metric": "crcl",
+   "threshold": 60,
+   "severity": "moderate",
+   "recommendation": "CrCl 30–59: 400–1400 mg/day in 2 doses; 15–29: 200–700 mg/day; <15: 100–300 mg/day.",
+   "evidence": "Neurontin USPI §2.4"
+  },
+  {
+   "agent": "pregabalin",
+   "metric": "crcl",
+   "threshold": 60,
+   "severity": "moderate",
+   "recommendation": "CrCl 30–60: 50% of usual daily dose; 15–30: 25%; <15: 12.5%.",
+   "evidence": "Lyrica USPI §2.5"
+  },
+  {
+   "agent": "spironolactone",
+   "metric": "egfr",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "Avoid in eGFR <30 or K+ >5.0 mmol/L (hyperkalaemia).",
+   "evidence": "Aldactone USPI §2; 2022 AHA/ACC/HFSA HF guideline"
+  },
+  {
+   "agent": "lithium",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "Avoid in severe renal impairment; at CrCl 30–89 start low and monitor levels closely.",
+   "evidence": "Lithium USPI §2.4"
+  },
+  {
+   "agent": "digoxin",
+   "metric": "crcl",
+   "threshold": 50,
+   "severity": "moderate",
+   "recommendation": "Reduce maintenance dose and monitor serum digoxin (target 0.5–0.9 ng/mL in HF).",
+   "evidence": "Lanoxin USPI §2"
+  },
+  {
+   "agent": "ciprofloxacin",
+   "metric": "crcl",
+   "threshold": 50,
+   "severity": "moderate",
+   "recommendation": "CrCl 30–50: 250–500 mg q12h; CrCl 5–29: 250–500 mg q18h.",
+   "evidence": "Cipro USPI §2.3"
+  },
+  {
+   "agent": "levofloxacin",
+   "metric": "crcl",
+   "threshold": 50,
+   "severity": "moderate",
+   "recommendation": "CrCl 20–49: 750 mg q48h (or 500 mg then 250 mg q24h); CrCl 10–19: 750 mg then 500 mg q48h.",
+   "evidence": "Levaquin USPI §2.3"
+  },
+  {
+   "agent": "sulfamethoxazole-trimethoprim",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "moderate",
+   "recommendation": "CrCl 15–30: give 50% of usual dose; CrCl <15: not recommended.",
+   "evidence": "Bactrim USPI §2"
+  },
+  {
+   "agent": "glyburide",
+   "metric": "egfr",
+   "threshold": 60,
+   "severity": "major",
+   "recommendation": "Avoid glyburide in CKD and older adults (prolonged hypoglycaemia); prefer glipizide.",
+   "evidence": "2023 AGS Beers Criteria; ADA Standards of Care"
+  },
+  {
+   "agent": "tramadol",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "moderate",
+   "recommendation": "CrCl <30: increase dosing interval to q12h, maximum 200 mg/day; avoid ER formulations.",
+   "evidence": "Ultram USPI §2"
+  },
+  {
+   "agent": "morphine",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "Active metabolites (M3G/M6G) accumulate: avoid or use markedly reduced doses; prefer hydromorphone or fentanyl.",
+   "evidence": "Morphine USPI §8.6; KDIGO supportive care"
+  },
+  {
+   "agent": "vancomycin",
+   "metric": "crcl",
+   "threshold": 50,
+   "severity": "moderate",
+   "recommendation": "Dose by AUC-guided therapeutic drug monitoring (AUC 400–600); extend interval.",
+   "evidence": "ASHP/IDSA/SIDP 2020 vancomycin guideline"
+  },
+  {
+   "agent": "empagliflozin",
+   "metric": "egfr",
+   "threshold": 30,
+   "severity": "moderate",
+   "recommendation": "Not recommended to start for glycaemic control when eGFR <30; for HF/CKD may be initiated with eGFR ≥20.",
+   "evidence": "Jardiance USPI §2"
+  },
+  {
+   "agent": "colchicine",
+   "metric": "crcl",
+   "threshold": 30,
+   "severity": "major",
+   "recommendation": "CrCl <30: reduce dose (gout prophylaxis start 0.3 mg/day) and do not repeat treatment courses more than every 2 weeks; avoid with CYP3A4/P-gp inhibitors.",
+   "evidence": "Colcrys USPI §2.5"
+  },
+  {
+   "agent": "apixaban",
+   "metric": "crcl",
+   "threshold": 25,
+   "severity": "moderate",
+   "recommendation": "Limited data CrCl <25; dose reduction to 2.5 mg BID for AF requires 2 of: age ≥80, weight ≤60 kg, SCr ≥1.5 mg/dL.",
+   "evidence": "Eliquis USPI §2.2, §8.6"
+  },
+  {
+   "agent": "allopurinol",
+   "metric": "crcl",
+   "threshold": 60,
+   "severity": "moderate",
+   "recommendation": "Start at ≤100 mg/day (≤50 mg/day in CKD stage 4+) and titrate to urate target.",
+   "evidence": "2020 ACR Gout Guideline"
+  }
+ ],
+ "allergy_cross_reactivity": [
+  {
+   "allergen_class": "penicillin",
+   "agent": "cephalexin",
+   "severity": "moderate",
+   "note": "Cephalexin shares an R1 side chain with ampicillin/amoxicillin; avoid if history of anaphylaxis/severe reaction to aminopenicillins."
+  },
+  {
+   "allergen_class": "penicillin",
+   "agent": "cefazolin",
+   "severity": "minor",
+   "note": "Cefazolin has a unique side chain; overall penicillin–cephalosporin cross-reactivity ~1–2%."
+  },
+  {
+   "allergen_class": "penicillin",
+   "agent": "ceftriaxone",
+   "severity": "minor",
+   "note": "Dissimilar side chain; cross-reactivity <1%; may be used with monitoring unless severe delayed reaction (SJS/TEN)."
+  },
+  {
+   "allergen_class": "penicillin",
+   "agent": "cefuroxime",
+   "severity": "minor",
+   "note": "Dissimilar side chain; low cross-reactivity."
+  },
+  {
+   "allergen_class": "penicillin",
+   "agent": "cefepime",
+   "severity": "minor",
+   "note": "Dissimilar side chain; low cross-reactivity."
+  },
+  {
+   "allergen_class": "penicillin",
+   "agent": "carbapenem",
+   "severity": "minor",
+   "note": "Carbapenem cross-reactivity <1%; can be given with standard monitoring."
+  },
+  {
+   "allergen_class": "cephalosporin",
+   "agent": "cephalosporin",
+   "severity": "major",
+   "note": "Avoid cephalosporins with identical/similar R1 side chains; consult allergy service."
+  },
+  {
+   "allergen_class": "sulfonamide_antibiotic",
+   "agent": "furosemide",
+   "severity": "minor",
+   "note": "Non-antibiotic sulfonamide; cross-reactivity unlikely (Strom et al., NEJM 2003)."
+  },
+  {
+   "allergen_class": "sulfonamide_antibiotic",
+   "agent": "hydrochlorothiazide",
+   "severity": "minor",
+   "note": "Non-antibiotic sulfonamide; cross-reactivity unlikely."
+  },
+  {
+   "allergen_class": "sulfonamide_antibiotic",
+   "agent": "celecoxib",
+   "severity": "major",
+   "note": "Celecoxib label: contraindicated in patients with known sulfonamide allergy."
+  },
+  {
+   "allergen_class": "nsaid",
+   "agent": "aspirin",
+   "severity": "major",
+   "note": "Aspirin-exacerbated respiratory disease/NSAID hypersensitivity: cross-reactive COX-1 inhibition."
+  },
+  {
+   "allergen_class": "aspirin",
+   "agent": "nsaid",
+   "severity": "major",
+   "note": "COX-1 inhibiting NSAIDs cross-react in aspirin hypersensitivity (AERD)."
+  },
+  {
+   "allergen_class": "aspirin",
+   "agent": "celecoxib",
+   "severity": "minor",
+   "note": "COX-2 selective inhibitors are generally tolerated in AERD; first dose under observation."
+  },
+  {
+   "allergen_class": "codeine",
+   "agent": "morphine",
+   "severity": "moderate",
+   "note": "Phenanthrene opioid; most codeine 'allergies' are pseudoallergic histamine release — clarify history."
+  },
+  {
+   "allergen_class": "codeine",
+   "agent": "hydrocodone",
+   "severity": "moderate",
+   "note": "Phenanthrene opioid; possible cross-sensitivity."
+  },
+  {
+   "allergen_class": "codeine",
+   "agent": "oxycodone",
+   "severity": "moderate",
+   "note": "Phenanthrene opioid; possible cross-sensitivity."
+  },
+  {
+   "allergen_class": "codeine",
+   "agent": "fentanyl",
+   "severity": "minor",
+   "note": "Phenylpiperidine structure; low cross-sensitivity."
+  },
+  {
+   "allergen_class": "codeine",
+   "agent": "tramadol",
+   "severity": "minor",
+   "note": "Structurally distinct; low cross-sensitivity."
+  },
+  {
+   "allergen_class": "ace_inhibitor",
+   "agent": "ace_inhibitor",
+   "severity": "contraindicated",
+   "note": "History of ACE-inhibitor angioedema: all ACE inhibitors contraindicated."
+  },
+  {
+   "allergen_class": "ace_inhibitor",
+   "agent": "sacubitril-valsartan",
+   "severity": "contraindicated",
+   "note": "Entresto is contraindicated with a history of angioedema related to ACE-inhibitor or ARB therapy."
+  },
+  {
+   "allergen_class": "ace_inhibitor",
+   "agent": "arb",
+   "severity": "moderate",
+   "note": "ARBs can be considered after ACE-inhibitor angioedema with caution (recurrence ~2–10%)."
+  }
+ ],
+ "pregnancy_rules": [
+  {
+   "agent": "ace_inhibitor",
+   "severity": "contraindicated",
+   "note": "Boxed warning: fetal toxicity (renal dysgenesis, oligohydramnios, skull hypoplasia) — discontinue as soon as pregnancy is detected."
+  },
+  {
+   "agent": "arb",
+   "severity": "contraindicated",
+   "note": "Boxed warning: fetal toxicity — discontinue as soon as pregnancy is detected."
+  },
+  {
+   "agent": "sacubitril-valsartan",
+   "severity": "contraindicated",
+   "note": "Boxed warning: fetal toxicity."
+  },
+  {
+   "agent": "warfarin",
+   "severity": "contraindicated",
+   "note": "Warfarin embryopathy and fetal haemorrhage; use low-molecular-weight heparin (except selected mechanical valves)."
+  },
+  {
+   "agent": "methotrexate",
+   "severity": "contraindicated",
+   "note": "Embryo-fetal toxicity and fetal death (contraindicated in pregnancy for non-neoplastic disease)."
+  },
+  {
+   "agent": "valproic acid",
+   "severity": "major",
+   "note": "Boxed warning: neural-tube defects and reduced IQ; avoid unless no alternative."
+  },
+  {
+   "agent": "carbamazepine",
+   "severity": "major",
+   "note": "Neural-tube defects; specialist review, folic acid, and level monitoring required."
+  },
+  {
+   "agent": "statin",
+   "severity": "major",
+   "note": "Discontinue in most pregnant patients (2021 FDA labeling update); no benefit during pregnancy."
+  },
+  {
+   "agent": "tetracycline",
+   "severity": "major",
+   "note": "Permanent tooth discolouration and inhibition of bone growth after 15 weeks' gestation."
+  },
+  {
+   "agent": "nsaid",
+   "severity": "major",
+   "note": "Avoid from 20 weeks (fetal renal dysfunction/oligohydramnios, FDA 2020) and from 30 weeks (premature ductus arteriosus closure)."
+  },
+  {
+   "agent": "fluoroquinolone",
+   "severity": "moderate",
+   "note": "Generally avoided in pregnancy when alternatives exist."
+  },
+  {
+   "agent": "lithium",
+   "severity": "moderate",
+   "note": "Small risk of cardiac malformation (Ebstein anomaly); requires specialist monitoring of levels, especially peripartum."
+  },
+  {
+   "agent": "nitrofurantoin",
+   "severity": "moderate",
+   "note": "Avoid at term (38–42 weeks) and during labour: risk of neonatal haemolytic anaemia."
+  },
+  {
+   "agent": "sulfamethoxazole-trimethoprim",
+   "severity": "moderate",
+   "note": "Avoid in the first trimester (folate antagonism) and near term (kernicterus)."
+  }
+ ],
+ "pediatric_rules": [
+  {
+   "agent": "codeine",
+   "max_age_years": 12,
+   "severity": "contraindicated",
+   "note": "Contraindicated under 12 years: ultra-rapid CYP2D6 metabolism can cause fatal respiratory depression (FDA 2017)."
+  },
+  {
+   "agent": "tramadol",
+   "max_age_years": 12,
+   "severity": "contraindicated",
+   "note": "Contraindicated under 12 years (FDA 2017)."
+  },
+  {
+   "agent": "aspirin",
+   "max_age_years": 16,
+   "severity": "major",
+   "note": "Avoid in children and teenagers with viral illness: risk of Reye syndrome."
+  },
+  {
+   "agent": "fluoroquinolone",
+   "max_age_years": 18,
+   "severity": "moderate",
+   "note": "Musculoskeletal adverse events; reserve for situations without safe alternatives."
+  },
+  {
+   "agent": "tetracycline",
+   "max_age_years": 8,
+   "severity": "major",
+   "note": "Tooth discolouration under 8 years (short doxycycline courses are acceptable for specific indications)."
+  }
+ ],
+ "geriatric_rules": [
+  {
+   "agent": "benzodiazepine",
+   "severity": "moderate",
+   "note": "AGS Beers 2023: avoid in older adults — cognitive impairment, delirium, falls, fractures."
+  },
+  {
+   "agent": "anticholinergic",
+   "severity": "moderate",
+   "note": "AGS Beers 2023: strongly anticholinergic — confusion, constipation, urinary retention."
+  },
+  {
+   "agent": "glyburide",
+   "severity": "major",
+   "note": "AGS Beers 2023: avoid — prolonged hypoglycaemia."
+  },
+  {
+   "agent": "sulfonylurea",
+   "severity": "moderate",
+   "note": "AGS Beers 2023: avoid sulfonylureas as first or second line (hypoglycaemia)."
+  },
+  {
+   "agent": "nsaid",
+   "severity": "moderate",
+   "note": "AGS Beers 2023: avoid chronic use unless alternatives fail and PPI co-prescribed (GI bleeding, AKI)."
+  },
+  {
+   "agent": "rivaroxaban",
+   "severity": "moderate",
+   "note": "AGS Beers 2023: avoid for long-term AF/VTE treatment in favour of safer alternatives (apixaban)."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+data/clinic.db
+data/api_cache.db
+data/checkpoints.db*
+data/chroma_db/
+data/seed_manifest.json
+*.log

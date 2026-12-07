@@ -1,0 +1,1264 @@
+{
+ "_comment": "Synthetic, anonymised, clinically coherent patients for decision-support demos. eGFR computed with CKD-EPI 2021 (adults) or bedside Schwartz (children). Not real people.",
+ "patients": [
+  {
+   "patient_id": "P001",
+   "display_name": "Karim M.",
+   "age_years": 58,
+   "sex": "male",
+   "weight_kg": 82,
+   "height_cm": 176,
+   "serum_creatinine_mg_dl": 0.9,
+   "egfr_ml_min_1_73m2": 99.0,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.6,
+   "potassium_mmol_l": 4.2,
+   "inr": 1.0,
+   "alt_u_l": 22,
+   "pregnancy_status": "not_applicable",
+   "notes": "Stable hypertension and hyperlipidaemia; reference patient with normal renal function.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "lisinopril",
+     "dose": "10 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension",
+     "start_date": "2021-03-10"
+    },
+    {
+     "drug_name": "atorvastatin",
+     "dose": "20 mg",
+     "frequency": "once daily at night",
+     "indication": "Hyperlipidaemia",
+     "start_date": "2021-03-10"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Essential hypertension",
+     "icd10": "I10"
+    },
+    {
+     "diagnosis": "Hyperlipidaemia",
+     "icd10": "E78.5"
+    }
+   ]
+  },
+  {
+   "patient_id": "P002",
+   "display_name": "Mona S.",
+   "age_years": 67,
+   "sex": "female",
+   "weight_kg": 74,
+   "height_cm": 162,
+   "serum_creatinine_mg_dl": 1.35,
+   "egfr_ml_min_1_73m2": 43.1,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 7.8,
+   "potassium_mmol_l": 4.7,
+   "inr": 1.0,
+   "alt_u_l": 18,
+   "pregnancy_status": "not_applicable",
+   "notes": "T2DM with declining renal function (eGFR ~45); metformin dose needs review.",
+   "allergies": [
+    {
+     "allergen": "sulfonamide_antibiotic",
+     "reaction": "maculopapular rash",
+     "severity": "moderate"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "metformin",
+     "dose": "1000 mg",
+     "frequency": "twice daily",
+     "indication": "Type 2 diabetes",
+     "start_date": "2016-05-02"
+    },
+    {
+     "drug_name": "lisinopril",
+     "dose": "20 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension / diabetic kidney disease",
+     "start_date": "2017-01-15"
+    },
+    {
+     "drug_name": "glipizide",
+     "dose": "5 mg",
+     "frequency": "twice daily",
+     "indication": "Type 2 diabetes",
+     "start_date": "2019-09-20"
+    },
+    {
+     "drug_name": "atorvastatin",
+     "dose": "40 mg",
+     "frequency": "once daily",
+     "indication": "ASCVD prevention",
+     "start_date": "2016-05-02"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Type 2 diabetes mellitus with diabetic CKD",
+     "icd10": "E11.22"
+    },
+    {
+     "diagnosis": "Chronic kidney disease stage 3a",
+     "icd10": "N18.31"
+    },
+    {
+     "diagnosis": "Essential hypertension",
+     "icd10": "I10"
+    }
+   ]
+  },
+  {
+   "patient_id": "P003",
+   "display_name": "Hassan A.",
+   "age_years": 72,
+   "sex": "male",
+   "weight_kg": 68,
+   "height_cm": 170,
+   "serum_creatinine_mg_dl": 2.9,
+   "egfr_ml_min_1_73m2": 22.3,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 6.1,
+   "potassium_mmol_l": 5.0,
+   "inr": 2.6,
+   "alt_u_l": 25,
+   "pregnancy_status": "not_applicable",
+   "notes": "CKD stage 4 with atrial fibrillation on warfarin (INR in range); osteoarthritis knee pain.",
+   "allergies": [
+    {
+     "allergen": "codeine",
+     "reaction": "nausea and vomiting",
+     "severity": "mild"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "warfarin",
+     "dose": "5 mg",
+     "frequency": "once daily",
+     "indication": "Atrial fibrillation stroke prevention",
+     "start_date": "2020-06-01"
+    },
+    {
+     "drug_name": "metoprolol",
+     "dose": "50 mg (succinate ER)",
+     "frequency": "once daily",
+     "indication": "AF rate control",
+     "start_date": "2020-06-01"
+    },
+    {
+     "drug_name": "amlodipine",
+     "dose": "5 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension",
+     "start_date": "2018-02-11"
+    },
+    {
+     "drug_name": "allopurinol",
+     "dose": "100 mg",
+     "frequency": "once daily",
+     "indication": "Gout",
+     "start_date": "2019-11-05"
+    },
+    {
+     "drug_name": "furosemide",
+     "dose": "40 mg",
+     "frequency": "once daily",
+     "indication": "Fluid overload / CKD",
+     "start_date": "2022-08-19"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Chronic kidney disease stage 4",
+     "icd10": "N18.4"
+    },
+    {
+     "diagnosis": "Atrial fibrillation",
+     "icd10": "I48.91"
+    },
+    {
+     "diagnosis": "Gout",
+     "icd10": "M10.9"
+    },
+    {
+     "diagnosis": "Primary osteoarthritis, knee",
+     "icd10": "M17.10"
+    }
+   ]
+  },
+  {
+   "patient_id": "P004",
+   "display_name": "Samira F.",
+   "age_years": 81,
+   "sex": "female",
+   "weight_kg": 55,
+   "height_cm": 155,
+   "serum_creatinine_mg_dl": 1.1,
+   "egfr_ml_min_1_73m2": 50.5,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.9,
+   "potassium_mmol_l": 4.6,
+   "inr": 1.0,
+   "alt_u_l": 20,
+   "pregnancy_status": "not_applicable",
+   "notes": "Frail older adult with polypharmacy (10 medicines); fall last month. Beers Criteria review needed.",
+   "allergies": [
+    {
+     "allergen": "penicillin",
+     "reaction": "urticaria",
+     "severity": "moderate"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "amlodipine",
+     "dose": "5 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension",
+     "start_date": "2015-04-01"
+    },
+    {
+     "drug_name": "hydrochlorothiazide",
+     "dose": "25 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension",
+     "start_date": "2015-04-01"
+    },
+    {
+     "drug_name": "levothyroxine",
+     "dose": "75 mcg",
+     "frequency": "once daily before breakfast",
+     "indication": "Hypothyroidism",
+     "start_date": "2010-07-12"
+    },
+    {
+     "drug_name": "sertraline",
+     "dose": "50 mg",
+     "frequency": "once daily",
+     "indication": "Depression",
+     "start_date": "2019-03-03"
+    },
+    {
+     "drug_name": "omeprazole",
+     "dose": "20 mg",
+     "frequency": "once daily",
+     "indication": "GERD",
+     "start_date": "2017-10-10"
+    },
+    {
+     "drug_name": "lorazepam",
+     "dose": "0.5 mg",
+     "frequency": "at bedtime",
+     "indication": "Insomnia",
+     "start_date": "2021-01-20"
+    },
+    {
+     "drug_name": "oxybutynin",
+     "dose": "5 mg",
+     "frequency": "twice daily",
+     "indication": "Overactive bladder",
+     "start_date": "2020-05-14"
+    },
+    {
+     "drug_name": "tramadol",
+     "dose": "50 mg",
+     "frequency": "every 6 hours as needed",
+     "indication": "Osteoarthritis pain",
+     "start_date": "2023-02-02"
+    },
+    {
+     "drug_name": "calcium carbonate",
+     "dose": "500 mg",
+     "frequency": "twice daily",
+     "indication": "Osteoporosis",
+     "start_date": "2016-06-06"
+    },
+    {
+     "drug_name": "aspirin",
+     "dose": "81 mg",
+     "frequency": "once daily",
+     "indication": "Primary prevention",
+     "start_date": "2015-04-01"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Essential hypertension",
+     "icd10": "I10"
+    },
+    {
+     "diagnosis": "Hypothyroidism",
+     "icd10": "E03.9"
+    },
+    {
+     "diagnosis": "Major depressive disorder",
+     "icd10": "F32.9"
+    },
+    {
+     "diagnosis": "Gastro-oesophageal reflux disease",
+     "icd10": "K21.9"
+    },
+    {
+     "diagnosis": "Insomnia",
+     "icd10": "G47.00"
+    },
+    {
+     "diagnosis": "Overactive bladder",
+     "icd10": "N32.81"
+    },
+    {
+     "diagnosis": "Osteoporosis",
+     "icd10": "M81.0"
+    },
+    {
+     "diagnosis": "History of falling",
+     "icd10": "Z91.81"
+    }
+   ]
+  },
+  {
+   "patient_id": "P005",
+   "display_name": "Youssef R.",
+   "age_years": 64,
+   "sex": "male",
+   "weight_kg": 90,
+   "height_cm": 180,
+   "serum_creatinine_mg_dl": 1.4,
+   "egfr_ml_min_1_73m2": 56.1,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.8,
+   "potassium_mmol_l": 5.1,
+   "inr": 1.1,
+   "alt_u_l": 30,
+   "pregnancy_status": "not_applicable",
+   "notes": "HFrEF (EF 30%) with atrial fibrillation; potassium at upper limit.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "digoxin",
+     "dose": "125 mcg",
+     "frequency": "once daily",
+     "indication": "HFrEF / AF rate control",
+     "start_date": "2021-09-09"
+    },
+    {
+     "drug_name": "spironolactone",
+     "dose": "25 mg",
+     "frequency": "once daily",
+     "indication": "HFrEF",
+     "start_date": "2021-09-09"
+    },
+    {
+     "drug_name": "lisinopril",
+     "dose": "5 mg",
+     "frequency": "once daily",
+     "indication": "HFrEF",
+     "start_date": "2021-09-09"
+    },
+    {
+     "drug_name": "carvedilol",
+     "dose": "12.5 mg",
+     "frequency": "twice daily",
+     "indication": "HFrEF",
+     "start_date": "2021-09-09"
+    },
+    {
+     "drug_name": "furosemide",
+     "dose": "40 mg",
+     "frequency": "twice daily",
+     "indication": "Congestion",
+     "start_date": "2021-09-09"
+    },
+    {
+     "drug_name": "apixaban",
+     "dose": "5 mg",
+     "frequency": "twice daily",
+     "indication": "AF stroke prevention",
+     "start_date": "2022-01-12"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Heart failure with reduced ejection fraction",
+     "icd10": "I50.22"
+    },
+    {
+     "diagnosis": "Atrial fibrillation",
+     "icd10": "I48.91"
+    },
+    {
+     "diagnosis": "Chronic kidney disease stage 3a",
+     "icd10": "N18.31"
+    }
+   ]
+  },
+  {
+   "patient_id": "P006",
+   "display_name": "Laila N.",
+   "age_years": 45,
+   "sex": "female",
+   "weight_kg": 70,
+   "height_cm": 165,
+   "serum_creatinine_mg_dl": 0.8,
+   "egfr_ml_min_1_73m2": 92.5,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.3,
+   "potassium_mmol_l": 4.1,
+   "inr": 1.0,
+   "alt_u_l": 19,
+   "pregnancy_status": "not_applicable",
+   "notes": "Bipolar I disorder stable on lithium (last level 0.8 mmol/L); lithium-associated hypothyroidism.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "lithium",
+     "dose": "600 mg",
+     "frequency": "twice daily",
+     "indication": "Bipolar I disorder",
+     "start_date": "2014-08-21"
+    },
+    {
+     "drug_name": "levothyroxine",
+     "dose": "50 mcg",
+     "frequency": "once daily",
+     "indication": "Lithium-induced hypothyroidism",
+     "start_date": "2018-12-01"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Bipolar I disorder",
+     "icd10": "F31.9"
+    },
+    {
+     "diagnosis": "Hypothyroidism",
+     "icd10": "E03.2"
+    }
+   ]
+  },
+  {
+   "patient_id": "P007",
+   "display_name": "Omar T.",
+   "age_years": 52,
+   "sex": "male",
+   "weight_kg": 95,
+   "height_cm": 178,
+   "serum_creatinine_mg_dl": 1.0,
+   "egfr_ml_min_1_73m2": 90.6,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.5,
+   "potassium_mmol_l": 4.3,
+   "inr": 1.0,
+   "alt_u_l": 28,
+   "pregnancy_status": "not_applicable",
+   "notes": "Major depression on fluoxetine; migraine; requesting stronger analgesia for back pain.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "fluoxetine",
+     "dose": "40 mg",
+     "frequency": "once daily",
+     "indication": "Major depressive disorder",
+     "start_date": "2020-02-02"
+    },
+    {
+     "drug_name": "sumatriptan",
+     "dose": "50 mg",
+     "frequency": "as needed for migraine (max 200 mg/day)",
+     "indication": "Migraine",
+     "start_date": "2021-06-30"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Major depressive disorder, recurrent",
+     "icd10": "F33.1"
+    },
+    {
+     "diagnosis": "Migraine without aura",
+     "icd10": "G43.009"
+    },
+    {
+     "diagnosis": "Low back pain",
+     "icd10": "M54.50"
+    }
+   ]
+  },
+  {
+   "patient_id": "P008",
+   "display_name": "Adel B.",
+   "age_years": 60,
+   "sex": "male",
+   "weight_kg": 85,
+   "height_cm": 175,
+   "serum_creatinine_mg_dl": 1.1,
+   "egfr_ml_min_1_73m2": 76.9,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.7,
+   "potassium_mmol_l": 4.4,
+   "inr": 1.0,
+   "alt_u_l": 24,
+   "pregnancy_status": "not_applicable",
+   "notes": "Drug-eluting stent 3 months ago (NSTEMI); on dual antiplatelet therapy and omeprazole.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "aspirin",
+     "dose": "81 mg",
+     "frequency": "once daily",
+     "indication": "DAPT post-PCI",
+     "start_date": "2026-09-01"
+    },
+    {
+     "drug_name": "clopidogrel",
+     "dose": "75 mg",
+     "frequency": "once daily",
+     "indication": "DAPT post-PCI",
+     "start_date": "2026-09-01"
+    },
+    {
+     "drug_name": "atorvastatin",
+     "dose": "80 mg",
+     "frequency": "once daily",
+     "indication": "Secondary prevention",
+     "start_date": "2026-09-01"
+    },
+    {
+     "drug_name": "metoprolol",
+     "dose": "25 mg (tartrate)",
+     "frequency": "twice daily",
+     "indication": "Secondary prevention",
+     "start_date": "2026-09-01"
+    },
+    {
+     "drug_name": "omeprazole",
+     "dose": "20 mg",
+     "frequency": "once daily",
+     "indication": "GI protection on DAPT",
+     "start_date": "2026-09-01"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Coronary artery disease, s/p PCI with DES",
+     "icd10": "I25.10"
+    },
+    {
+     "diagnosis": "Old myocardial infarction",
+     "icd10": "I25.2"
+    },
+    {
+     "diagnosis": "GERD",
+     "icd10": "K21.9"
+    }
+   ]
+  },
+  {
+   "patient_id": "P009",
+   "display_name": "Nour E.",
+   "age_years": 34,
+   "sex": "female",
+   "weight_kg": 68,
+   "height_cm": 168,
+   "serum_creatinine_mg_dl": 0.7,
+   "egfr_ml_min_1_73m2": 116.3,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.1,
+   "potassium_mmol_l": 4.0,
+   "inr": 1.0,
+   "alt_u_l": 15,
+   "pregnancy_status": "pregnant_24_weeks",
+   "notes": "Pregnancy at 24 weeks; hypothyroidism; iron deficiency; recurrent cystitis.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "levothyroxine",
+     "dose": "100 mcg",
+     "frequency": "once daily",
+     "indication": "Hypothyroidism in pregnancy",
+     "start_date": "2025-11-01"
+    },
+    {
+     "drug_name": "ferrous sulfate",
+     "dose": "325 mg",
+     "frequency": "once daily",
+     "indication": "Iron-deficiency anaemia",
+     "start_date": "2026-10-15"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Pregnancy, second trimester",
+     "icd10": "Z34.82"
+    },
+    {
+     "diagnosis": "Hypothyroidism",
+     "icd10": "E03.9"
+    },
+    {
+     "diagnosis": "Iron-deficiency anaemia",
+     "icd10": "D50.9"
+    },
+    {
+     "diagnosis": "Recurrent urinary tract infection",
+     "icd10": "N39.0"
+    }
+   ]
+  },
+  {
+   "patient_id": "P010",
+   "display_name": "Tarek H.",
+   "age_years": 47,
+   "sex": "male",
+   "weight_kg": 72,
+   "height_cm": 174,
+   "serum_creatinine_mg_dl": 0.9,
+   "egfr_ml_min_1_73m2": 106.0,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.4,
+   "potassium_mmol_l": 4.2,
+   "inr": 1.0,
+   "alt_u_l": 35,
+   "pregnancy_status": "not_applicable",
+   "notes": "HIV on ritonavir-boosted darunavir with suppressed viral load; hyperlipidaemia.",
+   "allergies": [
+    {
+     "allergen": "abacavir",
+     "reaction": "hypersensitivity reaction (HLA-B*5701 positive)",
+     "severity": "severe"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "darunavir",
+     "dose": "800 mg",
+     "frequency": "once daily with food",
+     "indication": "HIV-1 infection",
+     "start_date": "2019-04-04"
+    },
+    {
+     "drug_name": "ritonavir",
+     "dose": "100 mg",
+     "frequency": "once daily",
+     "indication": "Pharmacokinetic booster",
+     "start_date": "2019-04-04"
+    },
+    {
+     "drug_name": "emtricitabine-tenofovir alafenamide",
+     "dose": "200/25 mg",
+     "frequency": "once daily",
+     "indication": "HIV-1 infection",
+     "start_date": "2019-04-04"
+    },
+    {
+     "drug_name": "pravastatin",
+     "dose": "40 mg",
+     "frequency": "once daily",
+     "indication": "Hyperlipidaemia",
+     "start_date": "2022-03-03"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "HIV disease",
+     "icd10": "B20"
+    },
+    {
+     "diagnosis": "Hyperlipidaemia",
+     "icd10": "E78.5"
+    }
+   ]
+  },
+  {
+   "patient_id": "P011",
+   "display_name": "Dina K.",
+   "age_years": 29,
+   "sex": "female",
+   "weight_kg": 60,
+   "height_cm": 165,
+   "serum_creatinine_mg_dl": 0.7,
+   "egfr_ml_min_1_73m2": 120.0,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.0,
+   "potassium_mmol_l": 4.1,
+   "inr": 1.0,
+   "alt_u_l": 21,
+   "pregnancy_status": "not_pregnant",
+   "notes": "Focal epilepsy on carbamazepine; uses a combined oral contraceptive.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "carbamazepine",
+     "dose": "400 mg (ER)",
+     "frequency": "twice daily",
+     "indication": "Focal epilepsy",
+     "start_date": "2017-05-05"
+    },
+    {
+     "drug_name": "ethinyl estradiol-levonorgestrel",
+     "dose": "30 mcg/150 mcg",
+     "frequency": "once daily",
+     "indication": "Contraception",
+     "start_date": "2023-07-01"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Focal epilepsy",
+     "icd10": "G40.109"
+    }
+   ]
+  },
+  {
+   "patient_id": "P012",
+   "display_name": "Child Z. (6 y)",
+   "age_years": 6,
+   "sex": "male",
+   "weight_kg": 21,
+   "height_cm": 116,
+   "serum_creatinine_mg_dl": 0.4,
+   "egfr_ml_min_1_73m2": 119.8,
+   "egfr_equation": "Bedside Schwartz",
+   "hba1c_percent": null,
+   "potassium_mmol_l": 4.3,
+   "inr": null,
+   "alt_u_l": 14,
+   "pregnancy_status": "not_applicable",
+   "notes": "Paediatric patient: acute otitis media today; mild persistent asthma.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "albuterol",
+     "dose": "90 mcg/actuation, 2 puffs",
+     "frequency": "every 4–6 hours as needed",
+     "indication": "Asthma",
+     "start_date": "2024-10-10"
+    },
+    {
+     "drug_name": "fluticasone",
+     "dose": "44 mcg/actuation, 2 puffs",
+     "frequency": "twice daily",
+     "indication": "Asthma controller",
+     "start_date": "2024-10-10"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Acute otitis media",
+     "icd10": "H66.90"
+    },
+    {
+     "diagnosis": "Mild persistent asthma",
+     "icd10": "J45.30"
+    }
+   ]
+  },
+  {
+   "patient_id": "P013",
+   "display_name": "Child L. (2 y)",
+   "age_years": 2,
+   "sex": "female",
+   "weight_kg": 12.5,
+   "height_cm": 86,
+   "serum_creatinine_mg_dl": 0.3,
+   "egfr_ml_min_1_73m2": 118.4,
+   "egfr_equation": "Bedside Schwartz",
+   "hba1c_percent": null,
+   "potassium_mmol_l": 4.5,
+   "inr": null,
+   "alt_u_l": 16,
+   "pregnancy_status": "not_applicable",
+   "notes": "Paediatric patient: fever and suspected otitis media; penicillin allergy reported by parents.",
+   "allergies": [
+    {
+     "allergen": "penicillin",
+     "reaction": "diffuse maculopapular rash at age 1",
+     "severity": "moderate"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "acetaminophen",
+     "dose": "15 mg/kg (≈190 mg)",
+     "frequency": "every 6 hours as needed",
+     "indication": "Fever",
+     "start_date": "2026-12-05"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Fever, unspecified",
+     "icd10": "R50.9"
+    },
+    {
+     "diagnosis": "Suspected acute otitis media",
+     "icd10": "H66.90"
+    }
+   ]
+  },
+  {
+   "patient_id": "P014",
+   "display_name": "Sameh W.",
+   "age_years": 55,
+   "sex": "male",
+   "weight_kg": 78,
+   "height_cm": 172,
+   "serum_creatinine_mg_dl": 1.6,
+   "egfr_ml_min_1_73m2": 50.6,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 6.0,
+   "potassium_mmol_l": 5.0,
+   "inr": 1.0,
+   "alt_u_l": 26,
+   "pregnancy_status": "not_applicable",
+   "notes": "Kidney transplant recipient (2 years) on tacrolimus (trough 6.2 ng/mL).",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "tacrolimus",
+     "dose": "3 mg",
+     "frequency": "twice daily",
+     "indication": "Kidney transplant immunosuppression",
+     "start_date": "2024-11-20"
+    },
+    {
+     "drug_name": "mycophenolate mofetil",
+     "dose": "1000 mg",
+     "frequency": "twice daily",
+     "indication": "Kidney transplant immunosuppression",
+     "start_date": "2024-11-20"
+    },
+    {
+     "drug_name": "prednisone",
+     "dose": "5 mg",
+     "frequency": "once daily",
+     "indication": "Kidney transplant immunosuppression",
+     "start_date": "2024-11-20"
+    },
+    {
+     "drug_name": "amlodipine",
+     "dose": "5 mg",
+     "frequency": "once daily",
+     "indication": "Post-transplant hypertension",
+     "start_date": "2025-02-02"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Kidney transplant status",
+     "icd10": "Z94.0"
+    },
+    {
+     "diagnosis": "Chronic kidney disease stage 3a",
+     "icd10": "N18.31"
+    },
+    {
+     "diagnosis": "Hypertension",
+     "icd10": "I10"
+    }
+   ]
+  },
+  {
+   "patient_id": "P015",
+   "display_name": "Fatma A.",
+   "age_years": 76,
+   "sex": "female",
+   "weight_kg": 62,
+   "height_cm": 158,
+   "serum_creatinine_mg_dl": 5.8,
+   "egfr_ml_min_1_73m2": 7.1,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 6.4,
+   "potassium_mmol_l": 5.3,
+   "inr": 1.1,
+   "alt_u_l": 17,
+   "pregnancy_status": "not_applicable",
+   "notes": "ESRD on haemodialysis three times weekly (Mon/Wed/Fri). History of ACE-inhibitor angioedema.",
+   "allergies": [
+    {
+     "allergen": "lisinopril",
+     "reaction": "angioedema",
+     "severity": "severe"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "sevelamer",
+     "dose": "800 mg",
+     "frequency": "three times daily with meals",
+     "indication": "Hyperphosphataemia",
+     "start_date": "2022-04-04"
+    },
+    {
+     "drug_name": "calcitriol",
+     "dose": "0.25 mcg",
+     "frequency": "once daily",
+     "indication": "Secondary hyperparathyroidism",
+     "start_date": "2022-04-04"
+    },
+    {
+     "drug_name": "amlodipine",
+     "dose": "10 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension",
+     "start_date": "2020-01-01"
+    },
+    {
+     "drug_name": "metoprolol",
+     "dose": "50 mg (tartrate)",
+     "frequency": "twice daily",
+     "indication": "Hypertension",
+     "start_date": "2020-01-01"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "End-stage renal disease on dialysis",
+     "icd10": "N18.6"
+    },
+    {
+     "diagnosis": "Dependence on renal dialysis",
+     "icd10": "Z99.2"
+    },
+    {
+     "diagnosis": "Hypertension",
+     "icd10": "I12.0"
+    }
+   ]
+  },
+  {
+   "patient_id": "P016",
+   "display_name": "Maged L.",
+   "age_years": 68,
+   "sex": "male",
+   "weight_kg": 102,
+   "height_cm": 175,
+   "serum_creatinine_mg_dl": 1.2,
+   "egfr_ml_min_1_73m2": 65.9,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 9.4,
+   "potassium_mmol_l": 4.5,
+   "inr": 1.0,
+   "alt_u_l": 40,
+   "pregnancy_status": "not_applicable",
+   "notes": "Poorly controlled T2DM (HbA1c 9.4%), obesity, hypertension.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "metformin",
+     "dose": "1000 mg",
+     "frequency": "twice daily",
+     "indication": "Type 2 diabetes",
+     "start_date": "2012-02-02"
+    },
+    {
+     "drug_name": "insulin glargine",
+     "dose": "30 units",
+     "frequency": "at bedtime",
+     "indication": "Type 2 diabetes",
+     "start_date": "2020-10-10"
+    },
+    {
+     "drug_name": "empagliflozin",
+     "dose": "10 mg",
+     "frequency": "once daily",
+     "indication": "Type 2 diabetes / cardiorenal protection",
+     "start_date": "2023-03-03"
+    },
+    {
+     "drug_name": "losartan",
+     "dose": "100 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension",
+     "start_date": "2015-05-05"
+    },
+    {
+     "drug_name": "rosuvastatin",
+     "dose": "20 mg",
+     "frequency": "once daily",
+     "indication": "ASCVD prevention",
+     "start_date": "2015-05-05"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Type 2 diabetes mellitus with hyperglycaemia",
+     "icd10": "E11.65"
+    },
+    {
+     "diagnosis": "Obesity class I",
+     "icd10": "E66.811"
+    },
+    {
+     "diagnosis": "Hypertension",
+     "icd10": "I10"
+    }
+   ]
+  },
+  {
+   "patient_id": "P017",
+   "display_name": "Rania G.",
+   "age_years": 70,
+   "sex": "female",
+   "weight_kg": 58,
+   "height_cm": 160,
+   "serum_creatinine_mg_dl": 0.9,
+   "egfr_ml_min_1_73m2": 68.8,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.7,
+   "potassium_mmol_l": 4.4,
+   "inr": 4.2,
+   "alt_u_l": 23,
+   "pregnancy_status": "not_applicable",
+   "notes": "AF on warfarin with supratherapeutic INR 4.2; started sulfamethoxazole-trimethoprim for cystitis 4 days ago.",
+   "allergies": [
+    {
+     "allergen": "aspirin",
+     "reaction": "bronchospasm (aspirin-exacerbated respiratory disease)",
+     "severity": "severe"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "warfarin",
+     "dose": "4 mg",
+     "frequency": "once daily",
+     "indication": "Atrial fibrillation",
+     "start_date": "2019-09-09"
+    },
+    {
+     "drug_name": "diltiazem",
+     "dose": "180 mg (ER)",
+     "frequency": "once daily",
+     "indication": "AF rate control",
+     "start_date": "2019-09-09"
+    },
+    {
+     "drug_name": "levothyroxine",
+     "dose": "88 mcg",
+     "frequency": "once daily",
+     "indication": "Hypothyroidism",
+     "start_date": "2014-04-14"
+    },
+    {
+     "drug_name": "sulfamethoxazole-trimethoprim",
+     "dose": "800/160 mg (DS)",
+     "frequency": "twice daily for 5 days",
+     "indication": "Acute cystitis",
+     "start_date": "2026-12-03"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Atrial fibrillation",
+     "icd10": "I48.91"
+    },
+    {
+     "diagnosis": "Hypothyroidism",
+     "icd10": "E03.9"
+    },
+    {
+     "diagnosis": "Acute cystitis",
+     "icd10": "N30.00"
+    },
+    {
+     "diagnosis": "Asthma with AERD",
+     "icd10": "J45.909"
+    }
+   ]
+  },
+  {
+   "patient_id": "P018",
+   "display_name": "Bassem D.",
+   "age_years": 39,
+   "sex": "male",
+   "weight_kg": 88,
+   "height_cm": 183,
+   "serum_creatinine_mg_dl": 1.0,
+   "egfr_ml_min_1_73m2": 98.2,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.2,
+   "potassium_mmol_l": 4.2,
+   "inr": 1.0,
+   "alt_u_l": 31,
+   "pregnancy_status": "not_applicable",
+   "notes": "Chronic low back pain after spinal surgery; opioid + benzodiazepine co-prescription flagged.",
+   "allergies": [],
+   "medications": [
+    {
+     "drug_name": "oxycodone",
+     "dose": "20 mg (ER)",
+     "frequency": "every 12 hours",
+     "indication": "Chronic pain",
+     "start_date": "2025-01-01"
+    },
+    {
+     "drug_name": "alprazolam",
+     "dose": "0.5 mg",
+     "frequency": "three times daily",
+     "indication": "Anxiety",
+     "start_date": "2024-06-06"
+    },
+    {
+     "drug_name": "gabapentin",
+     "dose": "300 mg",
+     "frequency": "three times daily",
+     "indication": "Neuropathic pain",
+     "start_date": "2025-01-01"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Chronic pain syndrome",
+     "icd10": "G89.4"
+    },
+    {
+     "diagnosis": "Generalised anxiety disorder",
+     "icd10": "F41.1"
+    },
+    {
+     "diagnosis": "Post-laminectomy syndrome",
+     "icd10": "M96.1"
+    }
+   ]
+  },
+  {
+   "patient_id": "P019",
+   "display_name": "Hoda M.",
+   "age_years": 58,
+   "sex": "female",
+   "weight_kg": 66,
+   "height_cm": 163,
+   "serum_creatinine_mg_dl": 0.8,
+   "egfr_ml_min_1_73m2": 85.4,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.6,
+   "potassium_mmol_l": 4.3,
+   "inr": 1.0,
+   "alt_u_l": 29,
+   "pregnancy_status": "not_applicable",
+   "notes": "Rheumatoid arthritis on weekly methotrexate. History of Stevens–Johnson syndrome to sulfonamide antibiotic.",
+   "allergies": [
+    {
+     "allergen": "sulfonamide_antibiotic",
+     "reaction": "Stevens–Johnson syndrome",
+     "severity": "severe"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "methotrexate",
+     "dose": "15 mg",
+     "frequency": "once weekly (Mondays)",
+     "indication": "Rheumatoid arthritis",
+     "start_date": "2021-02-02"
+    },
+    {
+     "drug_name": "folic acid",
+     "dose": "1 mg",
+     "frequency": "once daily except methotrexate day",
+     "indication": "Methotrexate toxicity prevention",
+     "start_date": "2021-02-02"
+    },
+    {
+     "drug_name": "prednisone",
+     "dose": "5 mg",
+     "frequency": "once daily",
+     "indication": "Rheumatoid arthritis",
+     "start_date": "2023-01-01"
+    },
+    {
+     "drug_name": "omeprazole",
+     "dose": "20 mg",
+     "frequency": "once daily",
+     "indication": "GI protection",
+     "start_date": "2023-01-01"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "Rheumatoid arthritis",
+     "icd10": "M06.9"
+    }
+   ]
+  },
+  {
+   "patient_id": "P020",
+   "display_name": "Nabil S.",
+   "age_years": 74,
+   "sex": "male",
+   "weight_kg": 80,
+   "height_cm": 170,
+   "serum_creatinine_mg_dl": 1.5,
+   "egfr_ml_min_1_73m2": 48.6,
+   "egfr_equation": "CKD-EPI 2021 (race-free)",
+   "hba1c_percent": 5.9,
+   "potassium_mmol_l": 4.6,
+   "inr": 1.0,
+   "alt_u_l": 27,
+   "pregnancy_status": "not_applicable",
+   "notes": "COPD with current exacerbation; gout; hyperlipidaemia on simvastatin. Penicillin anaphylaxis.",
+   "allergies": [
+    {
+     "allergen": "penicillin",
+     "reaction": "anaphylaxis",
+     "severity": "severe"
+    }
+   ],
+   "medications": [
+    {
+     "drug_name": "simvastatin",
+     "dose": "40 mg",
+     "frequency": "once daily at night",
+     "indication": "Hyperlipidaemia",
+     "start_date": "2016-01-01"
+    },
+    {
+     "drug_name": "amlodipine",
+     "dose": "10 mg",
+     "frequency": "once daily",
+     "indication": "Hypertension",
+     "start_date": "2016-01-01"
+    },
+    {
+     "drug_name": "colchicine",
+     "dose": "0.6 mg",
+     "frequency": "once daily",
+     "indication": "Gout flare prophylaxis",
+     "start_date": "2026-11-01"
+    },
+    {
+     "drug_name": "tiotropium",
+     "dose": "18 mcg inhaled",
+     "frequency": "once daily",
+     "indication": "COPD",
+     "start_date": "2018-03-03"
+    }
+   ],
+   "diagnoses": [
+    {
+     "diagnosis": "COPD with acute exacerbation",
+     "icd10": "J44.1"
+    },
+    {
+     "diagnosis": "Gout",
+     "icd10": "M10.9"
+    },
+    {
+     "diagnosis": "Hyperlipidaemia",
+     "icd10": "E78.5"
+    },
+    {
+     "diagnosis": "Hypertension",
+     "icd10": "I10"
+    }
+   ]
+  }
+ ]
+}

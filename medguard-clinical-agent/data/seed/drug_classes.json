@@ -1,0 +1,284 @@
+{
+ "_comment": "Pharmacological class memberships used for class-level interaction, allergy and renal rules.",
+ "classes": {
+  "nsaid": [
+   "ibuprofen",
+   "naproxen",
+   "diclofenac",
+   "celecoxib",
+   "ketorolac",
+   "meloxicam",
+   "indomethacin"
+  ],
+  "ace_inhibitor": [
+   "lisinopril",
+   "enalapril",
+   "ramipril",
+   "captopril"
+  ],
+  "arb": [
+   "losartan",
+   "valsartan",
+   "irbesartan",
+   "candesartan"
+  ],
+  "potassium_sparing_diuretic": [
+   "spironolactone",
+   "eplerenone",
+   "amiloride",
+   "triamterene"
+  ],
+  "potassium_supplement": [
+   "potassium chloride"
+  ],
+  "ssri": [
+   "sertraline",
+   "fluoxetine",
+   "citalopram",
+   "escitalopram",
+   "paroxetine"
+  ],
+  "snri": [
+   "venlafaxine",
+   "duloxetine"
+  ],
+  "maoi": [
+   "phenelzine",
+   "tranylcypromine",
+   "selegiline",
+   "isocarboxazid"
+  ],
+  "triptan": [
+   "sumatriptan",
+   "rizatriptan"
+  ],
+  "statin": [
+   "simvastatin",
+   "lovastatin",
+   "atorvastatin",
+   "rosuvastatin",
+   "pravastatin"
+  ],
+  "statin_cyp3a4": [
+   "simvastatin",
+   "lovastatin"
+  ],
+  "strong_cyp3a4_inhibitor": [
+   "clarithromycin",
+   "ketoconazole",
+   "itraconazole",
+   "voriconazole",
+   "ritonavir",
+   "cobicistat"
+  ],
+  "macrolide": [
+   "clarithromycin",
+   "erythromycin",
+   "azithromycin"
+  ],
+  "fluoroquinolone": [
+   "ciprofloxacin",
+   "levofloxacin",
+   "moxifloxacin"
+  ],
+  "tetracycline": [
+   "doxycycline",
+   "tetracycline",
+   "minocycline"
+  ],
+  "polyvalent_cation": [
+   "calcium carbonate",
+   "aluminum hydroxide",
+   "magnesium hydroxide",
+   "ferrous sulfate",
+   "zinc sulfate",
+   "sevelamer"
+  ],
+  "ppi_cyp2c19": [
+   "omeprazole",
+   "esomeprazole"
+  ],
+  "doac": [
+   "apixaban",
+   "rivaroxaban",
+   "dabigatran",
+   "edoxaban"
+  ],
+  "heparin_lmwh": [
+   "heparin",
+   "enoxaparin"
+  ],
+  "antiplatelet": [
+   "aspirin",
+   "clopidogrel",
+   "prasugrel",
+   "ticagrelor"
+  ],
+  "qt_prolonging": [
+   "amiodarone",
+   "sotalol",
+   "dofetilide",
+   "citalopram",
+   "escitalopram",
+   "haloperidol",
+   "ondansetron",
+   "azithromycin",
+   "clarithromycin",
+   "erythromycin",
+   "levofloxacin",
+   "moxifloxacin",
+   "ciprofloxacin",
+   "methadone",
+   "quetiapine"
+  ],
+  "benzodiazepine": [
+   "lorazepam",
+   "diazepam",
+   "alprazolam",
+   "midazolam",
+   "clonazepam"
+  ],
+  "opioid": [
+   "morphine",
+   "oxycodone",
+   "hydrocodone",
+   "tramadol",
+   "fentanyl",
+   "codeine",
+   "methadone",
+   "hydromorphone"
+  ],
+  "gabapentinoid": [
+   "gabapentin",
+   "pregabalin"
+  ],
+  "loop_diuretic": [
+   "furosemide",
+   "bumetanide",
+   "torsemide"
+  ],
+  "thiazide_diuretic": [
+   "hydrochlorothiazide",
+   "chlorthalidone"
+  ],
+  "sulfonylurea": [
+   "glipizide",
+   "glyburide",
+   "glimepiride"
+  ],
+  "insulin": [
+   "insulin glargine",
+   "insulin lispro",
+   "insulin aspart"
+  ],
+  "sglt2_inhibitor": [
+   "empagliflozin",
+   "dapagliflozin"
+  ],
+  "beta_blocker": [
+   "metoprolol",
+   "carvedilol",
+   "atenolol",
+   "propranolol",
+   "bisoprolol"
+  ],
+  "non_dhp_ccb": [
+   "verapamil",
+   "diltiazem"
+  ],
+  "dhp_ccb": [
+   "amlodipine",
+   "nifedipine"
+  ],
+  "nitrate": [
+   "nitroglycerin",
+   "isosorbide mononitrate"
+  ],
+  "pde5_inhibitor": [
+   "sildenafil",
+   "tadalafil"
+  ],
+  "cyp3a4_inducer": [
+   "carbamazepine",
+   "rifampin",
+   "phenytoin",
+   "phenobarbital",
+   "st john's wort"
+  ],
+  "corticosteroid": [
+   "prednisone",
+   "methylprednisolone",
+   "dexamethasone",
+   "hydrocortisone"
+  ],
+  "thiopurine": [
+   "azathioprine",
+   "mercaptopurine"
+  ],
+  "calcineurin_inhibitor": [
+   "tacrolimus",
+   "cyclosporine"
+  ],
+  "aminoglycoside": [
+   "gentamicin",
+   "tobramycin",
+   "amikacin"
+  ],
+  "penicillin": [
+   "amoxicillin",
+   "ampicillin",
+   "amoxicillin-clavulanate",
+   "piperacillin-tazobactam",
+   "penicillin v"
+  ],
+  "cephalosporin": [
+   "cephalexin",
+   "cefazolin",
+   "ceftriaxone",
+   "cefuroxime",
+   "cefepime"
+  ],
+  "carbapenem": [
+   "meropenem",
+   "ertapenem",
+   "imipenem-cilastatin"
+  ],
+  "sulfonamide_antibiotic": [
+   "sulfamethoxazole-trimethoprim"
+  ],
+  "strong_cyp2d6_inhibitor": [
+   "fluoxetine",
+   "paroxetine",
+   "bupropion"
+  ],
+  "combined_oral_contraceptive": [
+   "ethinyl estradiol-levonorgestrel",
+   "ethinyl estradiol-norethindrone"
+  ],
+  "iodinated_contrast": [
+   "iodinated contrast media"
+  ],
+  "sympathomimetic": [
+   "pseudoephedrine",
+   "phenylephrine"
+  ],
+  "xanthine_oxidase_inhibitor": [
+   "allopurinol",
+   "febuxostat"
+  ],
+  "anticholinergic": [
+   "oxybutynin",
+   "diphenhydramine",
+   "hydroxyzine"
+  ],
+  "anticoagulant": [
+   "warfarin",
+   "apixaban",
+   "rivaroxaban",
+   "dabigatran",
+   "edoxaban",
+   "heparin",
+   "enoxaparin"
+  ]
+ }
+}

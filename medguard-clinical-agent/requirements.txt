@@ -1,0 +1,30 @@
+# MedGuard Clinical Agent — pinned, mutually compatible versions (verified with `pip check`).
+# NOTE: langchain-mcp-adapters 0.3.x requires mcp<2, and fastmcp 4.x requires mcp>=2.3,
+# so fastmcp is pinned to the 3.4 line, which works with mcp 1.30.
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+sse-starlette==3.7.1
+pydantic==2.14.4
+python-dotenv==1.2.4
+httpx==0.29.0
+langchain==1.5.2
+langchain-core==1.9.2
+langchain-openai==1.8.7
+langchain-google-genai==4.5.4
+langchain-groq==1.2.1
+langchain-community==0.4.2
+langchain-huggingface==1.3.0
+langchain-chroma==1.2.0
+langgraph==1.2.25
+langgraph-checkpoint-sqlite==3.1.3
+aiosqlite==0.22.1
+mcp==1.30.0
+fastmcp==3.4.13
+langchain-mcp-adapters==0.3.2
+chromadb==1.5.9
+onnxruntime==1.32.0
+sentence-transformers==6.3.0
+tiktoken==0.14.0
+langsmith==0.16.9
+pytest==9.2.0
+pytest-asyncio==1.5.0
