@@ -13,7 +13,7 @@ services:
       - key: LLM_PROVIDER
         value: gemini
       - key: EMBEDDING_BACKEND
-        value: gemini
+        value: onnx
       - key: MCP_TRANSPORT
         value: in_memory
       - key: GOOGLE_API_KEY

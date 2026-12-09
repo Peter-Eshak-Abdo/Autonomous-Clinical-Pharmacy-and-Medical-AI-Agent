@@ -42,6 +42,10 @@ class SourceAttribution(BaseModel):
     text: str
 
 
+def _is_render() -> bool:
+    return os.getenv("RENDER", "").lower() in ("1", "true", "yes") or bool(os.getenv("RENDER_SERVICE_ID"))
+
+
 def _hf_reachable(timeout: float = 3.0) -> bool:
     import httpx
 
@@ -56,9 +60,9 @@ class LocalMiniLMEmbeddings(Embeddings):
     """all-MiniLM-L6-v2 (384-d, L2-normalised) local or Gemini API embeddings.
 
     Backend order (EMBEDDING_BACKEND=auto):
-    - On Render (RENDER=true) with GOOGLE_API_KEY set: Gemini API (`gemini-embedding-001`, 384-d) to stay under 512MB RAM.
-    - Otherwise: sentence-transformers (local Hugging Face weights), falling back to Chroma's ONNX MiniLM.
-    Set EMBEDDING_BACKEND=gemini explicitly to force Gemini API embeddings anywhere.
+    - On Render: Chroma's ONNX MiniLM cached under DATA_DIR (avoids PyTorch bloat and Gemini Free-Tier 100/min quota).
+    - Elsewhere: sentence-transformers (local Hugging Face weights), falling back to Chroma's ONNX MiniLM.
+    Set EMBEDDING_BACKEND=gemini explicitly to use Gemini API (`gemini-embedding-001`, 384-d).
     """
 
     def __init__(self, backend: str | None = None):
@@ -70,12 +74,7 @@ class LocalMiniLMEmbeddings(Embeddings):
         self.backend = self._load()
 
     def _load(self) -> str:
-        use_gemini = self.backend_requested == "gemini" or (
-            self.backend_requested == "auto"
-            and (os.getenv("RENDER", "").lower() in ("1", "true", "yes") or bool(os.getenv("RENDER_SERVICE_ID")))
-            and bool(os.getenv("GOOGLE_API_KEY"))
-        )
-        if use_gemini:
+        if self.backend_requested == "gemini":
             key = os.getenv("GOOGLE_API_KEY")
             if not key:
                 raise RuntimeError("GOOGLE_API_KEY is not set; required for EMBEDDING_BACKEND=gemini.")
@@ -89,7 +88,8 @@ class LocalMiniLMEmbeddings(Embeddings):
             )
             self.model_id = g_model
             return f"gemini ({g_model})"
-        if self.backend_requested in ("auto", "sentence-transformers"):
+        on_render = _is_render()
+        if self.backend_requested == "sentence-transformers" or (self.backend_requested == "auto" and not on_render):
             try:
                 from huggingface_hub import try_to_load_from_cache
 
@@ -105,6 +105,12 @@ class LocalMiniLMEmbeddings(Embeddings):
                 log.warning("sentence-transformers unavailable (%s); falling back to ONNX MiniLM", exc)
         from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 
+        if on_render:
+            # Persist ONNX model under DATA_DIR so Render Build caches it for Runtime (Path.home()/.cache is wiped).
+            from backend.config import DATA_DIR
+
+            os.environ.setdefault("OMP_NUM_THREADS", "1")
+            ONNXMiniLM_L6_V2.DOWNLOAD_PATH = DATA_DIR / "onnx_cache" / "all-MiniLM-L6-v2"
         self._onnx = ONNXMiniLM_L6_V2(preferred_providers=["CPUExecutionProvider"])
         return "onnx-minilm-l6-v2 (chromadb)"
 
@@ -116,7 +122,7 @@ class LocalMiniLMEmbeddings(Embeddings):
             for i in range(0, len(texts), 64):
                 batch = texts[i:i + 64]
                 vecs = None
-                for attempt in range(4):
+                for attempt in range(5):
                     try:
                         vecs = self._gemini.embed_documents(
                             batch,
@@ -125,9 +131,10 @@ class LocalMiniLMEmbeddings(Embeddings):
                         )
                         break
                     except Exception as exc:  # noqa: BLE001
-                        if attempt == 3:
+                        if attempt == 4:
                             raise
-                        wait = min(2 ** attempt, 8)
+                        m = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+)", str(exc))
+                        wait = int(m.group(1)) + 1 if m else min(2 ** (attempt + 1), 16)
                         log.warning("Gemini embedding batch failed (%s); retrying in %ds", exc, wait)
                         time.sleep(wait)
                 arr = np.asarray(vecs, dtype=np.float32)

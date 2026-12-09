@@ -60,8 +60,9 @@ def test_chunking_size_and_overlap():
     assert all(c["metadata"]["category"] == "renal_dosing" for c in chunks)
 
 
-def test_gemini_embeddings_backend_auto_on_render(monkeypatch, tmp_path):
+def test_gemini_embeddings_backend_and_render_onnx(monkeypatch, tmp_path):
     import langchain_google_genai
+    from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
     from backend.rag_store import ClinicalKnowledgeBase, LocalMiniLMEmbeddings
 
     class FakeGeminiEmb:
@@ -74,8 +75,19 @@ def test_gemini_embeddings_backend_auto_on_render(monkeypatch, tmp_path):
     monkeypatch.setattr(langchain_google_genai, "GoogleGenerativeAIEmbeddings", FakeGeminiEmb)
     monkeypatch.setenv("RENDER", "true")
     monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
-    monkeypatch.setenv("EMBEDDING_BACKEND", "auto")
 
+    # On Render, auto picks ONNX (avoids PyTorch and Gemini Free-Tier 100/min quota during build) and caches under DATA_DIR
+    orig_download_path = ONNXMiniLM_L6_V2.DOWNLOAD_PATH
+    try:
+        monkeypatch.setenv("EMBEDDING_BACKEND", "auto")
+        onnx_emb = LocalMiniLMEmbeddings()
+        assert onnx_emb.backend == "onnx-minilm-l6-v2 (chromadb)"
+        assert "onnx_cache" in str(ONNXMiniLM_L6_V2.DOWNLOAD_PATH)
+    finally:
+        ONNXMiniLM_L6_V2.DOWNLOAD_PATH = orig_download_path
+
+    # Explicit EMBEDDING_BACKEND=gemini uses gemini-embedding-001
+    monkeypatch.setenv("EMBEDDING_BACKEND", "gemini")
     emb = LocalMiniLMEmbeddings()
     assert emb.backend == "gemini (gemini-embedding-001)"
     assert emb.model_id == "gemini-embedding-001"
