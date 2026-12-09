@@ -131,7 +131,7 @@ def render_prompt_preview(question: str, context: str = "No specific patient sel
 
 
 async def run_technique(technique: Technique, question: str, context: str, llm: BaseChatModel | None = None) -> dict[str, Any]:
-    llm = llm or get_llm()
+    llm = llm or get_llm(with_fallbacks=True)
     tracker = TokenCostTracker(model=model_name())
     start = time.perf_counter()
     try:
@@ -147,7 +147,7 @@ async def run_technique(technique: Technique, question: str, context: str, llm: 
 async def compare_techniques(question: str, context: str = "No specific patient selected.",
                              techniques: list[Technique] | None = None, llm: BaseChatModel | None = None) -> list[dict[str, Any]]:
     """Run the same question through each technique concurrently."""
-    llm = llm or get_llm()
+    llm = llm or get_llm(with_fallbacks=True)
     return list(await asyncio.gather(*[run_technique(t, question, context, llm) for t in (techniques or TECHNIQUES)]))
 
 

@@ -6,8 +6,10 @@ server is opened (AsyncExitStack) so tools do not spawn a new process for every 
 from __future__ import annotations
 
 import asyncio
+import importlib
 import json
 import logging
+import os
 import sys
 import time
 from contextlib import AsyncExitStack
@@ -33,9 +35,18 @@ SERVER_DESCRIPTIONS = {
 }
 
 
+def mcp_transport_mode() -> str:
+    """Return 'in_memory' or 'stdio'. Defaults to 'in_memory' on Render to save RAM."""
+    mode = os.getenv("MCP_TRANSPORT", "auto").strip().lower()
+    if mode in ("in_memory", "in-memory", "memory"):
+        return "in_memory"
+    if mode == "stdio":
+        return "stdio"
+    return "in_memory" if os.getenv("RENDER", "").lower() in ("1", "true", "yes") else "stdio"
+
+
 def server_connections() -> dict[str, dict[str, Any]]:
     env = {"PYTHONPATH": str(ROOT), "PYTHONIOENCODING": "utf-8"}
-    import os
 
     for k in ("MEDGUARD_DATA_DIR", "MEDGUARD_CLINIC_DB", "MEDGUARD_API_CACHE_DB", "OPENFDA_API_KEY", "API_CACHE_TTL_SECONDS",
               "HTTPS_PROXY", "https_proxy", "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "PATH", "SYSTEMROOT", "TEMP", "TMP", "HOME", "USERPROFILE"):
@@ -65,8 +76,9 @@ def parse_tool_output(raw: Any) -> Any:
 
 
 class MCPHub:
-    def __init__(self) -> None:
-        self.client = MultiServerMCPClient(server_connections())
+    def __init__(self, transport: str | None = None) -> None:
+        self.transport = transport or mcp_transport_mode()
+        self.client = MultiServerMCPClient(server_connections()) if self.transport == "stdio" else None
         self._owner: asyncio.Task | None = None
         self._stop_event: asyncio.Event | None = None
         self.sessions: dict[str, Any] = {}
@@ -77,7 +89,7 @@ class MCPHub:
         self._locks: dict[str, asyncio.Lock] = {}
 
     async def start(self) -> "MCPHub":
-        """Open one persistent stdio session per server.
+        """Open one persistent MCP session per server (stdio subprocess or in-memory FastMCP client).
 
         Sessions are owned by a dedicated background task (anyio cancel scopes must be entered and exited
         in the same task), so start()/stop() can be called from different tasks (FastAPI lifespan, pytest).
@@ -86,10 +98,18 @@ class MCPHub:
         self._stop_event = asyncio.Event()
 
         async def owner() -> None:
+            from fastmcp import Client
+
             async with AsyncExitStack() as stack:
                 for name in SERVER_MODULES:
                     try:
-                        session = await asyncio.wait_for(stack.enter_async_context(self.client.session(name)), timeout=60)
+                        if self.transport == "in_memory":
+                            mod = importlib.import_module(SERVER_MODULES[name])
+                            client = await asyncio.wait_for(stack.enter_async_context(Client(mod.mcp)), timeout=60)
+                            session = client.session
+                        else:
+                            assert self.client is not None
+                            session = await asyncio.wait_for(stack.enter_async_context(self.client.session(name)), timeout=60)
                         tools = await load_mcp_tools(session, server_name=name)
                         self.sessions[name] = session
                         self.tools[name] = tools
@@ -97,7 +117,7 @@ class MCPHub:
                         for t in tools:
                             self.tool_index[t.name] = (name, t)
                         self.status[name] = "connected"
-                        log.info("MCP server %s connected with %d tools", name, len(tools))
+                        log.info("MCP server %s connected (%s) with %d tools", name, self.transport, len(tools))
                     except Exception as exc:  # noqa: BLE001
                         self.status[name] = "error"
                         self.errors[name] = f"{type(exc).__name__}: {exc}"
@@ -173,6 +193,6 @@ class MCPHub:
                     t.args_schema.model_json_schema() if t.args_schema is not None else {})
                 tools.append({"name": t.name, "description": t.description, "input_schema": schema})
             out.append({"name": name, "status": self.status.get(name), "error": self.errors.get(name),
-                        "description": SERVER_DESCRIPTIONS[name], "transport": "stdio",
+                        "description": SERVER_DESCRIPTIONS[name], "transport": self.transport,
                         "command": f"python -m {SERVER_MODULES[name]}", "tools": tools})
         return out

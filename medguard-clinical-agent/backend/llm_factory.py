@@ -13,6 +13,7 @@ from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage
 from langchain_core.outputs import LLMResult
+from langchain_core.runnables import Runnable
 
 from backend.config import settings
 
@@ -22,6 +23,15 @@ PROVIDERS: dict[str, dict[str, str]] = {
     "groq": {"key_env": "GROQ_API_KEY", "default_model": "openai/gpt-oss-120b"},
     "openrouter": {"key_env": "OPENROUTER_API_KEY", "default_model": "openai/gpt-4.1-mini"},
 }
+
+DEFAULT_GEMINI_FALLBACKS: tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-2.5-flash-lite",
+)
 
 # USD per 1M tokens (input, output), standard tier, from the providers' public pricing pages
 # (developers.openai.com/api/docs/pricing, aistudio.google.com/docs/pricing, console.groq.com/docs/models),
@@ -39,6 +49,9 @@ PRICING_USD_PER_1M: dict[str, tuple[float, float]] = {
     "gemini-2.5-flash-lite": (0.10, 0.40),
     "gemini-3.1-flash-lite": (0.25, 1.50),
     "gemini-3.5-flash-lite": (0.30, 2.50),
+    "gemini-3.6-flash": (0.75, 3.75),
+    "gemini-3.8-flash": (0.75, 3.75),
+    "gemini-4-hydrogen": (1.50, 7.50),
     "gemini-3-flash-preview": (0.50, 3.00),
     # Groq
     "openai/gpt-oss-120b": (0.33, 0.71),
@@ -57,7 +70,26 @@ def provider_name(provider: str | None = None) -> str:
 
 
 def model_name(provider: str | None = None, model: str | None = None) -> str:
-    return model or settings.llm_model or PROVIDERS[provider_name(provider)]["default_model"]
+    return model or os.getenv("LLM_MODEL") or settings.llm_model or PROVIDERS[provider_name(provider)]["default_model"]
+
+
+def gemini_fallback_models(primary: str | None = None) -> list[str]:
+    """Return ordered Gemini fallback model IDs excluding the active primary model."""
+    primary_model = primary or model_name("gemini")
+    raw = os.getenv("GEMINI_FALLBACK_MODELS")
+    if raw is None:
+        candidates = list(DEFAULT_GEMINI_FALLBACKS)
+    elif raw.strip().lower() in ("", "none", "off", "false"):
+        return []
+    else:
+        candidates = [m.strip() for m in raw.split(",") if m.strip()]
+    seen = {primary_model}
+    out: list[str] = []
+    for m in candidates:
+        if m not in seen:
+            seen.add(m)
+            out.append(m)
+    return out
 
 
 def is_llm_configured(provider: str | None = None) -> bool:
@@ -67,15 +99,7 @@ def is_llm_configured(provider: str | None = None) -> bool:
         return False
 
 
-def get_llm(provider: str | None = None, model: str | None = None, temperature: float | None = None,
-            **kwargs: Any) -> BaseChatModel:
-    """Return a LangChain chat model for the configured provider (single switch: LLM_PROVIDER)."""
-    p = provider_name(provider)
-    m = model_name(p, model)
-    t = settings.llm_temperature if temperature is None else temperature
-    key = os.getenv(PROVIDERS[p]["key_env"])
-    if not key:
-        raise RuntimeError(f"{PROVIDERS[p]['key_env']} is not set; add it to .env to use provider '{p}'.")
+def _build_chat_model(p: str, m: str, t: float, key: str, **kwargs: Any) -> BaseChatModel:
     if p == "openai":
         from langchain_openai import ChatOpenAI
 
@@ -92,6 +116,30 @@ def get_llm(provider: str | None = None, model: str | None = None, temperature: 
 
     return ChatOpenAI(model=m, temperature=t, api_key=key, base_url="https://openrouter.ai/api/v1", stream_usage=True,
                       default_headers={"X-Title": "MedGuard Clinical Agent"}, **kwargs)
+
+
+def get_llm(provider: str | None = None, model: str | None = None, temperature: float | None = None,
+            with_fallbacks: bool = False, **kwargs: Any) -> BaseChatModel | Runnable:
+    """Return a LangChain chat model (optionally wrapped with Gemini multi-model fallbacks)."""
+    p = provider_name(provider)
+    m = model_name(p, model)
+    t = settings.llm_temperature if temperature is None else temperature
+    key = os.getenv(PROVIDERS[p]["key_env"])
+    if not key:
+        raise RuntimeError(f"{PROVIDERS[p]['key_env']} is not set; add it to .env to use provider '{p}'.")
+    if with_fallbacks and p == "gemini":
+        call_kwargs = dict(kwargs)
+        call_kwargs.setdefault("max_retries", 1)
+        primary = _build_chat_model(p, m, t, key, **call_kwargs)
+        fallbacks = [_build_chat_model(p, fm, t, key, **call_kwargs) for fm in gemini_fallback_models(m)]
+        return primary.with_fallbacks(fallbacks) if fallbacks else primary
+    return _build_chat_model(p, m, t, key, **kwargs)
+
+
+def get_llm_with_fallbacks(provider: str | None = None, model: str | None = None, temperature: float | None = None,
+                           **kwargs: Any) -> BaseChatModel | Runnable:
+    """Convenience wrapper returning the chat model with provider fallbacks enabled."""
+    return get_llm(provider=provider, model=model, temperature=temperature, with_fallbacks=True, **kwargs)
 
 
 def price_for(model: str) -> tuple[float, float]:
@@ -180,8 +228,9 @@ def llm_info() -> dict[str, Any]:
     try:
         m = model_name(p)
         pin, pout = price_for(m)
+        fallbacks = gemini_fallback_models(m) if p == "gemini" else []
     except ValueError:
-        m, pin, pout = None, 0.0, 0.0
-    return {"provider": p, "model": m, "configured": is_llm_configured(p),
+        m, pin, pout, fallbacks = None, 0.0, 0.0, []
+    return {"provider": p, "model": m, "fallback_models": fallbacks, "configured": is_llm_configured(p),
             "price_usd_per_1m": {"input": pin, "output": pout},
             "available_providers": {k: bool(os.getenv(v["key_env"])) for k, v in PROVIDERS.items()}}

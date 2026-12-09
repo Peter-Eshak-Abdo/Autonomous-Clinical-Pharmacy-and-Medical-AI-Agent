@@ -128,3 +128,19 @@ def test_http_cache_roundtrip(tmp_path):
     assert src == "live" and data["info"]["name"].lower() == "httpx"
     data2, src2 = client.get_json("https://pypi.org/pypi/httpx/json")
     assert src2 == "cache" and data2["info"]["name"] == data["info"]["name"]
+
+
+async def test_in_memory_mcp_hub(monkeypatch):
+    from backend.mcp_client import MCPHub, mcp_transport_mode
+
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.delenv("MCP_TRANSPORT", raising=False)
+    assert mcp_transport_mode() == "in_memory"
+
+    async with MCPHub(transport="in_memory") as mem_hub:
+        assert mem_hub.status == {name: "connected" for name in EXPECTED}, mem_hub.errors
+        assert len(mem_hub.all_tools()) == 12
+        bmi = await mem_hub.call("calculate_bmi_and_bsa", {"weight_kg": 70, "height_cm": 175})
+        assert bmi["ok"] and bmi["output"]["bmi"] == 22.9
+        pat = await mem_hub.call("get_patient_profile", {"patient_id_or_name": "P003"})
+        assert pat["ok"] and pat["output"]["patient"]["patient_id"] == "P003"

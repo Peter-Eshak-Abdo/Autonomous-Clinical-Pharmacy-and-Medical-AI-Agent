@@ -165,7 +165,7 @@ class ClinicalAgent:
         self.kb = kb
         if use_llm is None:
             use_llm = is_llm_configured()
-        self.llm = llm if llm is not None else (get_llm() if use_llm else None)
+        self.llm = llm if llm is not None else (get_llm(with_fallbacks=True) if use_llm else None)
         self.guard = ContextWindowGuard()
         self.checkpointer = checkpointer or InMemorySaver()
         self.graph = self.build_graph().compile(checkpointer=self.checkpointer)

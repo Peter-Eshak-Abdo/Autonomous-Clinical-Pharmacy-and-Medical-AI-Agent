@@ -41,7 +41,7 @@ def err(message: str, **context: Any) -> dict[str, Any]:
 
 def get_db(path: Path | str | None = None) -> sqlite3.Connection:
     """Open the clinic SQLite database with dict-like rows."""
-    db_path = Path(path) if path else CLINIC_DB
+    db_path = Path(path) if path else Path(os.getenv("MEDGUARD_CLINIC_DB", CLINIC_DB))
     if not db_path.exists():
         raise FileNotFoundError(
             f"Clinic database not found at {db_path}. Run: python scripts/seed_real_medical_data.py"
@@ -124,7 +124,7 @@ class CachedHttpClient:
     """
 
     def __init__(self, cache_path: Path | str | None = None, ttl_seconds: int | None = None, timeout: float = 15.0):
-        self.cache_path = Path(cache_path) if cache_path else API_CACHE_DB
+        self.cache_path = Path(cache_path) if cache_path else Path(os.getenv("MEDGUARD_API_CACHE_DB", API_CACHE_DB))
         self.ttl = API_CACHE_TTL_SECONDS if ttl_seconds is None else ttl_seconds
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         with sqlite3.connect(str(self.cache_path)) as c:

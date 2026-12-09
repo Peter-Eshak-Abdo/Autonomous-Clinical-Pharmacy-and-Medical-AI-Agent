@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import os
 import re
+import time
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -22,6 +23,7 @@ from backend.config import ROOT, settings
 log = logging.getLogger("medguard.rag")
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+GEMINI_EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIM = 384
 CHUNK_SIZE = 600
 CHUNK_OVERLAP = 120
@@ -51,19 +53,42 @@ def _hf_reachable(timeout: float = 3.0) -> bool:
 
 
 class LocalMiniLMEmbeddings(Embeddings):
-    """all-MiniLM-L6-v2 (384-d, L2-normalised) computed locally.
+    """all-MiniLM-L6-v2 (384-d, L2-normalised) local or Gemini API embeddings.
 
-    Backend order (EMBEDDING_BACKEND=auto): sentence-transformers (Hugging Face weights, cached locally);
-    if the Hub is unreachable and the model is not cached, the same model exported to ONNX via chromadb.
+    Backend order (EMBEDDING_BACKEND=auto):
+    - On Render (RENDER=true) with GOOGLE_API_KEY set: Gemini API (`gemini-embedding-001`, 384-d) to stay under 512MB RAM.
+    - Otherwise: sentence-transformers (local Hugging Face weights), falling back to Chroma's ONNX MiniLM.
+    Set EMBEDDING_BACKEND=gemini explicitly to force Gemini API embeddings anywhere.
     """
 
     def __init__(self, backend: str | None = None):
         self.backend_requested = (backend or os.getenv("EMBEDDING_BACKEND", "auto")).lower()
         self._st = None
         self._onnx = None
+        self._gemini = None
+        self.model_id = EMBEDDING_MODEL
         self.backend = self._load()
 
     def _load(self) -> str:
+        use_gemini = self.backend_requested == "gemini" or (
+            self.backend_requested == "auto"
+            and os.getenv("RENDER", "").lower() in ("1", "true", "yes")
+            and bool(os.getenv("GOOGLE_API_KEY"))
+        )
+        if use_gemini:
+            key = os.getenv("GOOGLE_API_KEY")
+            if not key:
+                raise RuntimeError("GOOGLE_API_KEY is not set; required for EMBEDDING_BACKEND=gemini.")
+            from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+            g_model = os.getenv("GEMINI_EMBEDDING_MODEL", GEMINI_EMBEDDING_MODEL)
+            self._gemini = GoogleGenerativeAIEmbeddings(
+                model=g_model,
+                google_api_key=key,
+                output_dimensionality=EMBEDDING_DIM,
+            )
+            self.model_id = g_model
+            return f"gemini ({g_model})"
         if self.backend_requested in ("auto", "sentence-transformers"):
             try:
                 from huggingface_hub import try_to_load_from_cache
@@ -83,9 +108,32 @@ class LocalMiniLMEmbeddings(Embeddings):
         self._onnx = ONNXMiniLM_L6_V2(preferred_providers=["CPUExecutionProvider"])
         return "onnx-minilm-l6-v2 (chromadb)"
 
-    def _encode(self, texts: list[str]) -> list[list[float]]:
+    def _encode(self, texts: list[str], *, task_type: str = "RETRIEVAL_DOCUMENT") -> list[list[float]]:
         if not texts:
             return []
+        if self._gemini is not None:
+            out: list[list[float]] = []
+            for i in range(0, len(texts), 64):
+                batch = texts[i:i + 64]
+                vecs = None
+                for attempt in range(4):
+                    try:
+                        vecs = self._gemini.embed_documents(
+                            batch,
+                            task_type=task_type,
+                            output_dimensionality=EMBEDDING_DIM,
+                        )
+                        break
+                    except Exception as exc:  # noqa: BLE001
+                        if attempt == 3:
+                            raise
+                        wait = min(2 ** attempt, 8)
+                        log.warning("Gemini embedding batch failed (%s); retrying in %ds", exc, wait)
+                        time.sleep(wait)
+                arr = np.asarray(vecs, dtype=np.float32)
+                arr /= np.linalg.norm(arr, axis=1, keepdims=True) + 1e-12
+                out.extend(arr.tolist())
+            return out
         if self._st is not None:
             vecs = self._st.encode(texts, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
             return np.asarray(vecs, dtype=np.float32).tolist()
@@ -97,10 +145,10 @@ class LocalMiniLMEmbeddings(Embeddings):
         return out
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return self._encode(list(texts))
+        return self._encode(list(texts), task_type="RETRIEVAL_DOCUMENT")
 
     def embed_query(self, text: str) -> list[float]:
-        return self._encode([text])[0]
+        return self._encode([text], task_type="RETRIEVAL_QUERY")[0]
 
 
 # --------------------------------------------------------------------------- document parsing / chunking
@@ -194,15 +242,19 @@ class ClinicalKnowledgeBase:
 
     def reset(self) -> None:
         self._client.delete_collection(self.collection_name)
+        model_id = self._embeddings.model_id if self._embeddings else EMBEDDING_MODEL
         self.collection = self._client.get_or_create_collection(
             self.collection_name, configuration={"hnsw": {"space": "cosine"}},
-            metadata={"embedding_model": EMBEDDING_MODEL, "dimension": EMBEDDING_DIM}, embedding_function=None,
+            metadata={"embedding_model": model_id, "dimension": EMBEDDING_DIM}, embedding_function=None,
         )
 
     def build_index(self, docs_dir: Path | str | None = None, reset: bool = False) -> dict[str, Any]:
         docs_dir = Path(docs_dir or ROOT / "data" / "clinical_docs")
+        model_id = self.embeddings.model_id
         if reset:
             self.reset()
+        else:
+            self.collection.modify(metadata={"embedding_model": model_id, "dimension": EMBEDDING_DIM})
         files = sorted(docs_dir.rglob("*.md"))
         all_chunks: list[dict[str, Any]] = []
         for f in files:
@@ -215,7 +267,18 @@ class ClinicalKnowledgeBase:
                 metadatas=[c["metadata"] for c in batch],
                 embeddings=self.embeddings.embed_documents([c["text"] for c in batch]),
             )
-        return {"documents": len(files), "chunks": len(all_chunks), "embedding_backend": self.embeddings.backend}
+        return {"documents": len(files), "chunks": len(all_chunks), "embedding_backend": self.embeddings.backend,
+                "embedding_model": model_id}
+
+    def ensure_index(self, docs_dir: Path | str | None = None) -> dict[str, Any] | None:
+        """Build or rebuild the Chroma index if empty or indexed with a different embedding model."""
+        active_model = self.embeddings.model_id
+        stored_model = (self.collection.metadata or {}).get("embedding_model")
+        if self.count() == 0 or stored_model != active_model:
+            log.info("Rebuilding ChromaDB index for embedding model %s (stored=%s, count=%d)",
+                     active_model, stored_model, self.count())
+            return self.build_index(docs_dir, reset=True)
+        return None
 
     def count(self) -> int:
         return self.collection.count()
@@ -261,10 +324,11 @@ class ClinicalKnowledgeBase:
             sources.add(m.get("source", ""))
             if m.get("drug_name"):
                 drugs.add(m["drug_name"])
+        active_model = self._embeddings.model_id if self._embeddings else (self.collection.metadata or {}).get("embedding_model", EMBEDDING_MODEL)
         return {
             "collection": self.collection_name, "chunks": self.count(), "documents": len(sources),
             "categories": dict(sorted(cats.items(), key=lambda x: -x[1])), "drugs_indexed": sorted(drugs),
-            "embedding_model": EMBEDDING_MODEL, "embedding_backend": self._embeddings.backend if self._embeddings else "not loaded",
+            "embedding_model": active_model, "embedding_backend": self._embeddings.backend if self._embeddings else "not loaded",
             "dimension": EMBEDDING_DIM, "distance": "cosine", "chunk_size": CHUNK_SIZE, "chunk_overlap": CHUNK_OVERLAP,
             "default_threshold": settings.rag_score_threshold, "persist_dir": str(self.persist_dir),
         }

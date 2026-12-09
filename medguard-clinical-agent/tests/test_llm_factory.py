@@ -54,3 +54,50 @@ def test_tracker_accumulates():
     u = t.usage.as_dict()
     assert u["prompt_tokens"] == 1500 and u["completion_tokens"] == 300 and u["total_tokens"] == 1800 and u["calls"] == 2
     assert u["cost_usd"] == pytest.approx(1500 * 0.4e-6 + 300 * 1.6e-6)
+
+
+def test_gemini_fallback_models_and_chain(monkeypatch):
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key-not-used-for-calls")
+    monkeypatch.delenv("GEMINI_FALLBACK_MODELS", raising=False)
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    fbs = lf.gemini_fallback_models("gemini-2.5-flash-lite")
+    assert "gemini-2.5-flash-lite" not in fbs
+    assert fbs[:3] == ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
+
+    chain = lf.get_llm(provider="gemini", with_fallbacks=True)
+    assert type(chain).__name__ == "RunnableWithFallbacks"
+    assert chain.runnable.model == "gemini-2.5-flash-lite"
+    assert [m.model for m in chain.fallbacks] == fbs
+
+    monkeypatch.setenv("GEMINI_FALLBACK_MODELS", "gemini-3.6-flash, gemini-3.8-flash, gemini-3.6-flash")
+    assert lf.gemini_fallback_models("gemini-3.6-flash") == ["gemini-3.8-flash"]
+
+    monkeypatch.setenv("GEMINI_FALLBACK_MODELS", "none")
+    single = lf.get_llm(provider="gemini", with_fallbacks=True)
+    assert type(single).__name__ == "ChatGoogleGenerativeAI"
+
+
+async def test_fallback_executes_when_primary_fails():
+    from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+    from backend.prompt_lab import ClinicalAssessment, build_chain
+
+    class FailingChat(GenericFakeChatModel):
+        def _generate(self, messages, stop=None, run_manager=None, **kwargs):
+            raise RuntimeError("429 ResourceExhausted")
+
+    ok_json = ClinicalAssessment(
+        answer="Safe.", risk_level="low", key_findings=["none"], recommendations=["proceed"],
+        reasoning_steps=[], confidence=0.95,
+    ).model_dump_json()
+    p1 = FailingChat(messages=iter([]))
+    p2 = GenericFakeChatModel(messages=iter([AIMessage(
+        content=ok_json,
+        usage_metadata={"input_tokens": 100, "output_tokens": 50, "total_tokens": 150},
+        response_metadata={"model_name": "gemini-3.6-flash"},
+    )]))
+    tracker = lf.TokenCostTracker(model="gemini-2.5-flash-lite")
+    res = await build_chain("zero_shot", p1.with_fallbacks([p2])).ainvoke(
+        {"question": "q", "context": "c"}, config={"callbacks": [tracker]},
+    )
+    assert res.answer == "Safe."
+    assert "gemini-3.6-flash" in tracker.usage.as_dict()["by_model"]

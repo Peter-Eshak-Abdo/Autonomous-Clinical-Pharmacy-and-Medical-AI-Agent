@@ -30,8 +30,19 @@ PromptMode = Literal["zero_shot", "one_shot", "few_shot", "cot"]
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.tracing = configure_tracing()
+    if not settings.clinic_db.exists():
+        try:
+            from scripts.seed_real_medical_data import seed_sqlite
+
+            seed_sqlite(settings.clinic_db)
+        except Exception as exc:  # noqa: BLE001
+            log.error("Failed to seed clinic DB on startup: %s", exc)
     app.state.kb = ClinicalKnowledgeBase()
-    _ = app.state.kb.embeddings  # load embedding model once at startup
+    try:
+        _ = app.state.kb.embeddings  # load embedding client/model once at startup
+        app.state.kb.ensure_index()
+    except Exception as exc:  # noqa: BLE001
+        log.error("Knowledge base initialization/index check failed: %s", exc)
     hub = MCPHub()
     await hub.start()
     app.state.hub = hub
@@ -100,7 +111,7 @@ async def health(request: Request) -> dict[str, Any]:
         pass
     return {
         "status": "ok", "llm": {**llm_info(), "mode": "llm" if st.agent.llm else "deterministic"},
-        "mcp": {"servers": st.hub.status, "tools": len(st.hub.all_tools()), "errors": st.hub.errors},
+        "mcp": {"transport": st.hub.transport, "servers": st.hub.status, "tools": len(st.hub.all_tools()), "errors": st.hub.errors},
         "kb": {"chunks": st.kb.count(), "embedding_backend": st.kb.embeddings.backend},
         "db": {"patients": patients}, "checkpointer": st.checkpointer_kind, "langsmith_tracing": st.tracing,
         "graph": {"nodes": NODE_NAMES, "safety_threshold": settings.safety_threshold, "max_safety_loops": settings.max_safety_loops},
@@ -134,7 +145,7 @@ async def prompt_lab_compare(req: PromptLabRequest, request: Request) -> dict[st
         raise HTTPException(503, f"No LLM configured: set LLM_PROVIDER and its API key in .env (current: {llm_info()['provider']}). "
                                  "Use /api/prompt-lab/preview to inspect the prompts without an LLM.")
     profile = await _profile(request, req.patient_id)
-    results = await compare_techniques(req.question, patient_context_text(profile), req.techniques, get_llm())
+    results = await compare_techniques(req.question, patient_context_text(profile), req.techniques, get_llm(with_fallbacks=True))
     return {"question": req.question, "patient_id": req.patient_id, "llm": llm_info(), "results": results}
 
 

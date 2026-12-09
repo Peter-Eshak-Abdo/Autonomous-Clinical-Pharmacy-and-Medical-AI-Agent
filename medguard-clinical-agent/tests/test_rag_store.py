@@ -58,3 +58,38 @@ def test_chunking_size_and_overlap():
     assert overlaps >= len(pieces) // 2, "consecutive chunks should share overlapping text"
     assert CHUNK_OVERLAP == 120
     assert all(c["metadata"]["category"] == "renal_dosing" for c in chunks)
+
+
+def test_gemini_embeddings_backend_auto_on_render(monkeypatch, tmp_path):
+    import langchain_google_genai
+    from backend.rag_store import ClinicalKnowledgeBase, LocalMiniLMEmbeddings
+
+    class FakeGeminiEmb:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+        def embed_documents(self, texts, **kwargs):
+            return [[float(i + 1)] * 384 for i, _ in enumerate(texts)]
+
+    monkeypatch.setattr(langchain_google_genai, "GoogleGenerativeAIEmbeddings", FakeGeminiEmb)
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+    monkeypatch.setenv("EMBEDDING_BACKEND", "auto")
+
+    emb = LocalMiniLMEmbeddings()
+    assert emb.backend == "gemini (gemini-embedding-001)"
+    assert emb.model_id == "gemini-embedding-001"
+    vecs = emb.embed_documents(["warfarin", "metformin"])
+    assert len(vecs) == 2 and len(vecs[0]) == 384
+    assert abs(np.linalg.norm(vecs[0]) - 1.0) < 1e-4
+
+    qvec = emb.embed_query("bleeding risk")
+    assert len(qvec) == 384 and abs(np.linalg.norm(qvec) - 1.0) < 1e-4
+
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "sample.md").write_text("Title: Sample\nCategory: general\n\n## Note\nWarfarin bleeding risk.", encoding="utf-8")
+    kb = ClinicalKnowledgeBase(persist_dir=tmp_path / "chroma", embeddings=emb)
+    res = kb.ensure_index(docs)
+    assert res is not None and res["embedding_model"] == "gemini-embedding-001" and kb.count() == 1
+    assert kb.ensure_index(docs) is None
