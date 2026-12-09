@@ -16,6 +16,7 @@ def client():
 
 
 def test_health(client):
+    assert client.get("/health").status_code == 200
     r = client.get("/api/health")
     assert r.status_code == 200
     d = r.json()

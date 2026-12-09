@@ -42,7 +42,8 @@ def mcp_transport_mode() -> str:
         return "in_memory"
     if mode == "stdio":
         return "stdio"
-    return "in_memory" if os.getenv("RENDER", "").lower() in ("1", "true", "yes") else "stdio"
+    is_render = os.getenv("RENDER", "").lower() in ("1", "true", "yes") or bool(os.getenv("RENDER_SERVICE_ID"))
+    return "in_memory" if is_render else "stdio"
 
 
 def server_connections() -> dict[str, dict[str, Any]]:

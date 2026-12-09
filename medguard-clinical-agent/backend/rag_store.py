@@ -72,7 +72,7 @@ class LocalMiniLMEmbeddings(Embeddings):
     def _load(self) -> str:
         use_gemini = self.backend_requested == "gemini" or (
             self.backend_requested == "auto"
-            and os.getenv("RENDER", "").lower() in ("1", "true", "yes")
+            and (os.getenv("RENDER", "").lower() in ("1", "true", "yes") or bool(os.getenv("RENDER_SERVICE_ID")))
             and bool(os.getenv("GOOGLE_API_KEY"))
         )
         if use_gemini:
@@ -270,11 +270,16 @@ class ClinicalKnowledgeBase:
         return {"documents": len(files), "chunks": len(all_chunks), "embedding_backend": self.embeddings.backend,
                 "embedding_model": model_id}
 
-    def ensure_index(self, docs_dir: Path | str | None = None) -> dict[str, Any] | None:
-        """Build or rebuild the Chroma index if empty or indexed with a different embedding model."""
+    def needs_reindex(self) -> bool:
         active_model = self.embeddings.model_id
         stored_model = (self.collection.metadata or {}).get("embedding_model")
-        if self.count() == 0 or stored_model != active_model:
+        return self.count() == 0 or stored_model != active_model
+
+    def ensure_index(self, docs_dir: Path | str | None = None) -> dict[str, Any] | None:
+        """Build or rebuild the Chroma index if empty or indexed with a different embedding model."""
+        if self.needs_reindex():
+            active_model = self.embeddings.model_id
+            stored_model = (self.collection.metadata or {}).get("embedding_model")
             log.info("Rebuilding ChromaDB index for embedding model %s (stored=%s, count=%d)",
                      active_model, stored_model, self.count())
             return self.build_index(docs_dir, reset=True)

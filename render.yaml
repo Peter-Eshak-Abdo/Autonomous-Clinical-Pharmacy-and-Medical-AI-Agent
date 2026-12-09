@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: autonomous-clinical-pharmacy-and-medical
+    runtime: python
+    plan: free
+    rootDir: medguard-clinical-agent
+    buildCommand: pip install -r requirements-render.txt && python scripts/seed_real_medical_data.py --skip-fda
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: EMBEDDING_BACKEND
+        value: gemini
+      - key: MCP_TRANSPORT
+        value: in_memory
+      - key: GOOGLE_API_KEY
+        sync: false

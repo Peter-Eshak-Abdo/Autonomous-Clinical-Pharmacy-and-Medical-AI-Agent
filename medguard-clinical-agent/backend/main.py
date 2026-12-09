@@ -4,6 +4,7 @@ Run:  uvicorn backend.main:app --port 8000
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import sqlite3
@@ -40,7 +41,9 @@ async def lifespan(app: FastAPI):
     app.state.kb = ClinicalKnowledgeBase()
     try:
         _ = app.state.kb.embeddings  # load embedding client/model once at startup
-        app.state.kb.ensure_index()
+        if app.state.kb.needs_reindex():
+            log.info("Scheduling background ChromaDB reindex for %s", app.state.kb.embeddings.model_id)
+            app.state.reindex_task = asyncio.create_task(asyncio.to_thread(app.state.kb.ensure_index))
     except Exception as exc:  # noqa: BLE001
         log.error("Knowledge base initialization/index check failed: %s", exc)
     hub = MCPHub()
@@ -100,6 +103,12 @@ def _db() -> sqlite3.Connection:
 
 
 # ------------------------------------------------------------------ endpoints
+@app.get("/health")
+async def render_health() -> dict[str, str]:
+    """Lightweight liveness check for Render (default /health path)."""
+    return {"status": "ok"}
+
+
 @app.get("/api/health")
 async def health(request: Request) -> dict[str, Any]:
     st = request.app.state
@@ -228,3 +237,7 @@ if _DIST.exists():
     from fastapi.staticfiles import StaticFiles
 
     app.mount("/", StaticFiles(directory=str(_DIST), html=True), name="frontend")
+else:
+    @app.api_route("/", methods=["GET", "HEAD"])
+    async def root_status() -> dict[str, str]:
+        return {"status": "ok", "service": "medguard-clinical-agent", "health": "/api/health"}
