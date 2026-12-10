@@ -19,18 +19,17 @@ from backend.config import settings
 
 PROVIDERS: dict[str, dict[str, str]] = {
     "openai": {"key_env": "OPENAI_API_KEY", "default_model": "gpt-4.1-mini"},
-    "gemini": {"key_env": "GOOGLE_API_KEY", "default_model": "gemini-2.5-flash-lite"},
+    "gemini": {"key_env": "GOOGLE_API_KEY", "default_model": "gemini-3.5-flash-lite"},
     "groq": {"key_env": "GROQ_API_KEY", "default_model": "openai/gpt-oss-120b"},
     "openrouter": {"key_env": "OPENROUTER_API_KEY", "default_model": "openai/gpt-4.1-mini"},
 }
 
 DEFAULT_GEMINI_FALLBACKS: tuple[str, ...] = (
-    "gemini-3.5-flash-lite",
     "gemini-3.6-flash",
     "gemini-3.8-flash",
-    "gemini-3.1-flash-lite",
     "gemini-4-hydrogen",
-    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
 )
 
 # USD per 1M tokens (input, output), standard tier, from the providers' public pricing pages

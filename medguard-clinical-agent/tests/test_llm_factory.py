@@ -57,16 +57,19 @@ def test_tracker_accumulates():
 
 
 def test_gemini_fallback_models_and_chain(monkeypatch):
+    from dataclasses import replace
+
     monkeypatch.setenv("GOOGLE_API_KEY", "test-key-not-used-for-calls")
     monkeypatch.delenv("GEMINI_FALLBACK_MODELS", raising=False)
     monkeypatch.delenv("LLM_MODEL", raising=False)
-    fbs = lf.gemini_fallback_models("gemini-2.5-flash-lite")
-    assert "gemini-2.5-flash-lite" not in fbs
-    assert fbs[:3] == ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
+    monkeypatch.setattr(lf, "settings", replace(lf.settings, llm_model=None))
+    fbs = lf.gemini_fallback_models("gemini-3.5-flash-lite")
+    assert "gemini-3.5-flash-lite" not in fbs
+    assert fbs[:3] == ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-4-hydrogen"]
 
     chain = lf.get_llm(provider="gemini", with_fallbacks=True)
     assert type(chain).__name__ == "RunnableWithFallbacks"
-    assert chain.runnable.model == "gemini-2.5-flash-lite"
+    assert chain.runnable.model == "gemini-3.5-flash-lite"
     assert [m.model for m in chain.fallbacks] == fbs
 
     monkeypatch.setenv("GEMINI_FALLBACK_MODELS", "gemini-3.6-flash, gemini-3.8-flash, gemini-3.6-flash")
